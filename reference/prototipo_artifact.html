@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruta de Alumbrados 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festivo y cálido, noche paisa; preciso en lo práctico
+   IDEA: el Valle de Aburrá de noche como maqueta que se gira; la ruta es una guirnalda colgada entre las paradas
+   PICTURE: valle 3D con laderas, río que brilla, luces de ciudad, alumbrados como bombillos y la guirnalda que titila
+   COLOUR and TYPE: noche ciruela, oro de bombillo, turquesa de mirador, rosa de antojo; Baloo 2 + Nunito Sans
+   LAYOUT: título y datos clave; mapa 3D grande con el formulario al lado; abajo el horario de la ruta y todos los lugares */
+:root{color-scheme:dark;--bg:#1b0f26;--bg2:#241434;--card:#2c1a3f;--line:#4b3461;--ink:#f8eefc;--mute:#cfbadf;--gold:#ffc94d;--teal:#3fd9cf;--rose:#ff6b9a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,52px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:600}
+.sub{color:var(--mute);max-width:66ch;margin:10px 0 0;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px;color:var(--mute)}
+.facts b{color:var(--ink)}
+header.band{padding-bottom:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
+.fig{position:relative;height:clamp(460px,72vh,760px);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#120a1c}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+#ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl,.badge{position:absolute;left:0;top:0;will-change:transform}
+.lbl{font:700 13px "Nunito Sans",sans-serif;color:#eadcf5;opacity:.78;text-shadow:0 1px 3px #000,0 0 10px #120a1c;white-space:nowrap}
+.badge{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 14px "Nunito Sans",sans-serif;color:#1b0f26;border:2px solid #1b0f26;box-shadow:0 0 14px currentColor}
+.badge.o{background:#f8eefc;color:#1b0f26;width:34px;font-size:13px;border-radius:14px}
+.ctl{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 24px)}
+.ctl button{min-height:40px;padding:6px 12px;font-size:14px;background:rgba(27,15,38,.82);backdrop-filter:blur(4px)}
+.hint{position:absolute;bottom:14px;right:14px;font-size:13px;color:var(--mute);background:rgba(18,10,28,.72);padding:5px 10px;border-radius:8px;pointer-events:none}
+#think{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:var(--gold);color:#2a1500;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;display:none;white-space:nowrap}
+.busy #think{display:block}
+#tt{position:absolute;left:0;top:0;pointer-events:none;background:rgba(18,10,28,.92);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:700;display:none;white-space:nowrap}
+#card{position:absolute;left:12px;bottom:12px;width:min(380px,calc(100% - 24px));background:rgba(36,20,52,.96);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;display:none;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#card.on{display:block}
+#card h3{padding-right:40px}
+#card p{margin:6px 0;font-size:15px}
+#cx{position:absolute;top:8px;right:8px;min-height:40px;width:40px;padding:0;justify-content:center;font-size:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--mute)}
+.pill.c{background:var(--teal);border-color:var(--teal);color:#0f2a28}
+.pill.p{border-style:dashed}
+#nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.legend button{min-height:40px;font-size:14px;font-weight:700;padding:6px 12px;gap:8px}
+.legend button[aria-pressed=false]{opacity:.45}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend,.lab{font-weight:700;font-size:15px;margin-bottom:8px;padding:0;display:block}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:12px}
+select,input[type=time],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical;min-height:60px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);font-size:15px;cursor:pointer;white-space:nowrap}
+.chip input:checked+span{background:var(--gold);border-color:var(--gold);color:#2a1500;font-weight:700}
+.chip input:focus-visible+span,select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#must{display:flex;flex-wrap:wrap;gap:6px}
+#must .m{display:inline-flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--gold);border-radius:999px;padding:2px 4px 2px 12px;font-size:14px;font-weight:700}
+#must .m button{min-height:32px;width:32px;padding:0;justify-content:center;border:0;background:transparent;font-size:18px}
+#must .e{color:var(--mute);font-size:14px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button,.btn{font:inherit;font-weight:700;min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.pri,.btn.pri{background:var(--gold);border-color:var(--gold);color:#2a1500}
+button.pri{flex:1 1 auto;justify-content:center}
+button:disabled{opacity:.6;cursor:progress}
+#stop{display:none}
+.busy #stop{display:inline-flex}
+#st{min-height:1.5em;color:var(--mute);font-size:15px;margin:0}
+#res{border-top:1px solid var(--line)}
+#src{display:inline-block;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--mute);margin-bottom:10px}
+#src.cl{color:#0f2a28;background:var(--teal);border-color:var(--teal)}
+#rs{color:var(--mute);max-width:72ch;margin:10px 0 0}
+ol{list-style:none;margin:26px 0 0;padding:0}
+.stop{display:grid;grid-template-columns:124px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px dashed var(--line)}
+.stop .t{font-family:"Baloo 2",sans-serif;font-size:28px;font-weight:800;color:var(--gold);line-height:1.1;white-space:nowrap}
+.hd{display:flex;align-items:center;gap:10px}
+.n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1b0f26;font-size:15px}
+.k-alumbrado .n{background:var(--gold)}.k-mirador .n{background:var(--teal)}.k-comida .n{background:var(--rose)}
+.tag{color:var(--mute);font-size:14px;margin:4px 0 6px}
+.stop p{margin:4px 0;max-width:70ch}
+.tip{color:#ffe3a3}
+.stop a,#card a,.src a{color:var(--teal);font-weight:700}
+.planb{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:6px;max-width:840px}
+.planb h3{color:var(--teal)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.note{color:var(--mute);font-size:13px;margin-top:20px;max-width:84ch}
+details{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+summary{cursor:pointer;font-family:"Baloo 2",sans-serif;font-size:24px;font-weight:800;min-height:44px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:14px}
+.src{font-size:14px;color:var(--mute);margin-top:16px;display:grid;gap:4px}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{height:440px}.hint{display:none}.stop{grid-template-columns:minmax(0,1fr);gap:4px}.stop .t{font-size:24px}.row{grid-template-columns:minmax(0,1fr)}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Ruta de <em>Alumbrados</em> 2026 del Valle de Aburrá</h1>
+  <p class="sub">Gira el valle, toca los bombillos para conocer cada lugar y marca los que no te quieres perder. Claude arma el recorrido según con quién vas y cómo está el clima, y lo cierra viendo el valle iluminado desde un mirador.</p>
+  <div class="facts"><span><b>Medellín:</b> 27 nov. 2026 – 11 ene. 2027, 6 p. m. a 12 a. m.</span><span><b>Río:</b> 1,5 km del puente de Guayaquil al Edificio EPM, 9 pabellones del mundo</span><span><b>Envigado:</b> hasta el 17 ene. 2027</span><span id="cnt"></span></div>
+</div></header>
+
+<main class="band" style="padding-top:10px"><div class="wrap grid" id="app">
+  <div>
+    <div class="fig" id="fig">
+      <canvas id="gl" aria-label="Mapa 3D del Valle de Aburrá con los alumbrados navideños"></canvas>
+      <div id="ov"></div>
+      <div class="ctl"><button type="button" id="home">Vista del valle</button><button type="button" id="fit">Ver mi ruta</button><button type="button" id="rot" aria-pressed="false">Girar</button></div>
+      <div class="hint">Arrastra para girar · rueda o pellizco para acercar · toca un bombillo</div>
+      <div id="think">Claude está colgando la guirnalda…</div>
+      <div id="tt"></div>
+      <div id="card" role="dialog" aria-label="Detalle del lugar"><button type="button" id="cx" aria-label="Cerrar">×</button><h3 id="cn"></h3><div class="pills" id="cp2"></div><p id="cd"></p><p id="cm" class="tag"></p><div class="btns" style="margin-top:10px"><button type="button" class="pri" id="cinc">Incluir en mi ruta</button><a class="btn" id="cmap" target="_blank" rel="noopener" href="https://www.google.com/maps">Ver en Maps</a></div></div>
+      <div id="nogl">Este navegador no pudo abrir el mapa 3D. La ruta sigue funcionando: arma tu recorrido con el formulario.</div>
+    </div>
+    <div class="legend" id="lay"></div>
+  </div>
+
+  <form id="f" novalidate>
+    <div class="row">
+      <div><label class="lab" for="org">Salgo de</label><select id="org"></select></div>
+      <div><label class="lab" for="hora">A las</label><input type="time" id="hora" value="19:00"></div>
+    </div>
+    <fieldset><legend>Voy</legend><div class="chips" id="quien"></div></fieldset>
+    <fieldset><legend>Me muevo en</legend><div class="chips" id="trans"></div></fieldset>
+    <fieldset><legend>El clima</legend><div class="chips" id="clima"></div></fieldset>
+    <div><span class="lab">Quiero pasar por</span><div id="must"></div></div>
+    <div class="row">
+      <div><label class="lab" for="extra">Algo más (opcional)</label><textarea id="extra" maxlength="300" placeholder="Ej.: queremos buñuelos y fotos con las carrozas"></textarea></div>
+      <div><label class="lab" for="dur">Tengo</label><select id="dur"><option value="2">2 horas</option><option value="3" selected>3 horas</option><option value="4">4 horas</option></select></div>
+    </div>
+    <div class="btns">
+      <button type="submit" class="pri" id="go">Armar mi ruta con Claude</button>
+      <button type="button" id="stop">Detener</button>
+      <button type="button" id="demo">Probar el caso de la demo</button>
+    </div>
+    <p id="st" aria-live="polite"></p>
+  </form>
+</div></main>
+
+<section class="band" id="res"><div class="wrap">
+  <span id="src">Ruta de respaldo</span><h2 id="rt">Tu ruta</h2>
+  <p id="rs"></p>
+  <ol id="stops"></ol>
+  <div class="planb"><h3>Plan B si llueve o se nubla</h3><p id="pb" style="margin:0"></p></div>
+  <div class="acts"><a class="btn pri" id="gm" href="https://www.google.com/maps" target="_blank" rel="noopener">Abrir la ruta en Google Maps</a><button type="button" id="cpy">Copiar ruta</button></div>
+  <p class="note">Ubicaciones aproximadas; el relieve del mapa es un modelo aproximado del valle, con la altura exagerada para verlo mejor. Los tiempos son estimados, sin tráfico en vivo. Los lugares marcados "por confirmar" tuvieron alumbrado en años anteriores, pero no encontré confirmación para 2026.</p>
+  <details><summary>Todos los lugares y fuentes</summary>
+    <table class="stack"><thead><tr><th>Lugar</th><th>Municipio</th><th>Tipo</th><th>2026</th><th>Fuente</th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="src"><span>Fuentes:</span>
+      <a href="https://www.eltiempo.com/amp/colombia/medellin/la-vuelta-al-mundo-en-1-5-kilometros-asi-sera-el-viaje-luminoso-que-medellin-tiene-preparado-con-sus-alumbrados-navidenos-3602746" target="_blank" rel="noopener">El Tiempo: los puntos iluminados de Medellín 2026</a>
+      <a href="https://www.elespectador.com/turismo/alumbrados-en-medellin-envigado-y-sabaneta-2026-horarios-donde-estan-y-ruta/" target="_blank" rel="noopener">El Espectador: Medellín, Envigado y Sabaneta 2026</a>
+      <a href="https://www.publimetro.co/medellin/2026/11/30/medellin-ya-encendio-sus-alumbrados-epm-asi-es-un-mundo-de-experiencias-en-navidad/" target="_blank" rel="noopener">Publimetro: encendido de los Alumbrados EPM 2026</a>
+      <a href="https://visitmedellin.co/alumbrados-de-medellin-2026-fechas-lugares-y-como-recorrerlos/" target="_blank" rel="noopener">VisitMedellín: cómo recorrer los alumbrados 2026</a>
+      <a href="https://www.elcolombiano.com/antioquia/encendido-alumbrados-municipios-valle-de-aburra-CE30707665" target="_blank" rel="noopener">El Colombiano: alumbrados en los municipios del valle (2025)</a>
+    </div>
+  </details>
+</div></section>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const S={et:'El Tiempo y El Espectador, nov. 2026',ee:'El Espectador, nov. 2026',ant:'Telemedellín y El Colombiano, 2024–2025',ref:'Referencia general'};
+// t: tipo · m: municipio · e: c = confirmado 2026, p = por confirmar, n = no aplica
+const P=[
+ {id:'r1',t:'alumbrado',m:'Medellín',n:'Río: inicio en el puente de Guayaquil',lat:6.2330,lng:-75.5760,metro:'Exposiciones o Alpujarra, más caminata',acc:'si',e:'c',s:'et',star:1,d:'Arranque del recorrido de 1,5 km por el río, con 14 carrozas de nueve regiones del mundo. Aquí está el Pesebre Silletero.'},
+ {id:'r2',t:'alumbrado',m:'Medellín',n:'Río: Edificio EPM y Parques del Río',lat:6.2455,lng:-75.5765,metro:'Alpujarra',acc:'si',e:'c',s:'et',star:1,d:'Final del recorrido del río: Pesebre Costumbrista de Antioquia en el ingreso y el pabellón Oceánico al occidente del edificio.'},
+ {id:'v-playa',t:'alumbrado',m:'Medellín',n:'Avenida La Playa',lat:6.2478,lng:-75.5635,metro:'Parque Berrío',acc:'si',e:'c',s:'et',d:'Faroles navideños y un árbol de Navidad de gran altura en el cruce con la avenida Oriental.'},
+ {id:'v-palmas',t:'alumbrado',m:'Medellín',n:'Vía Las Palmas',lat:6.2170,lng:-75.5530,metro:'',carro:1,acc:'si',e:'c',s:'et',d:'Iluminación con expresiones culturales de distintos lugares del mundo; se disfruta en carro.'},
+ {id:'v-70',t:'alumbrado',m:'Medellín',n:'Carrera 70',lat:6.2490,lng:-75.5885,metro:'Estadio',acc:'si',e:'c',s:'et',d:'Figuras inspiradas en carnavales y celebraciones del mundo, con comida a lado y lado.'},
+ {id:'c01',t:'alumbrado',m:'Medellín',n:'Santo Domingo (Comuna 1)',lat:6.2925,lng:-75.5418,metro:'Santo Domingo, Metrocable K',acc:'parcial',e:'c',s:'et',d:'Parque de barrio en lo alto de la ladera nororiental, al lado de la estación del cable.'},
+ {id:'c02',t:'alumbrado',m:'Medellín',n:'Santa Cruz (Comuna 2)',lat:6.2990,lng:-75.5560,metro:'Andalucía, Metrocable K, más caminata',acc:'parcial',e:'c',s:'et',d:'Alumbrado de barrio en la comuna Santa Cruz.'},
+ {id:'c03',t:'alumbrado',m:'Medellín',n:'Gaitán (Comuna 3, Manrique)',lat:6.2740,lng:-75.5470,metro:'',acc:'parcial',e:'c',s:'et',d:'Alumbrado de barrio en Manrique; se llega en bus o taxi.'},
+ {id:'c04',t:'alumbrado',m:'Medellín',n:'Aranjuez (Comuna 4)',lat:6.2800,lng:-75.5560,metro:'Universidad o Hospital, más bus',acc:'si',e:'c',s:'et',d:'Parque principal de Aranjuez, barrio de tradición musical.'},
+ {id:'c05',t:'alumbrado',m:'Medellín',n:'Bulevar de Castilla (Comuna 5)',lat:6.2945,lng:-75.5735,metro:'Tricentenario o Caribe, más bus',acc:'si',e:'c',s:'et',d:'Bulevar peatonal iluminado, bueno para caminar en familia.'},
+ {id:'c06',t:'alumbrado',m:'Medellín',n:'Doce de Octubre (Comuna 6)',lat:6.3035,lng:-75.5845,metro:'',acc:'parcial',e:'c',s:'et',d:'Alumbrado de barrio en la ladera noroccidental.'},
+ {id:'c07',t:'alumbrado',m:'Medellín',n:'Robledo (Comuna 7)',lat:6.2785,lng:-75.5935,metro:'',acc:'si',e:'c',s:'et',d:'Parque principal de Robledo.'},
+ {id:'c08',t:'alumbrado',m:'Medellín',n:'Villa Hermosa (Comuna 8)',lat:6.2560,lng:-75.5485,metro:'Tranvía de Ayacucho, más bus',acc:'parcial',e:'c',s:'et',d:'Alumbrado de barrio en la ladera centro-oriental.'},
+ {id:'c09',t:'alumbrado',m:'Medellín',n:'La Milagrosa (Comuna 9)',lat:6.2365,lng:-75.5520,metro:'Tranvía de Ayacucho, más bus',acc:'parcial',e:'c',s:'et',d:'Alumbrado de barrio en Buenos Aires, cerca de La Asomadera.'},
+ {id:'c10',t:'alumbrado',m:'Medellín',n:'Parque de Bolívar (Comuna 10)',lat:6.2545,lng:-75.5648,metro:'Prado',acc:'si',e:'c',s:'et',d:'La cuna de los alumbrados de Medellín, en pleno centro.'},
+ {id:'c11',t:'alumbrado',m:'Medellín',n:'Primer Parque de Laureles (Comuna 11)',lat:6.2445,lng:-75.5925,metro:'Estadio o Floresta, más caminata',acc:'si',e:'c',s:'et',d:'Parque circular de Laureles, plano y fácil de recorrer.'},
+ {id:'c12',t:'alumbrado',m:'Medellín',n:'La Floresta (Comuna 12)',lat:6.2560,lng:-75.6020,metro:'Floresta',acc:'si',e:'c',s:'et',d:'Parque de La Floresta, junto a la estación del Metro.'},
+ {id:'c13',t:'alumbrado',m:'Medellín',n:'Bulevar de la carrera 99 (Comuna 13)',lat:6.2545,lng:-75.6160,metro:'San Javier',acc:'parcial',e:'c',s:'et',d:'Bulevar iluminado en San Javier, cerca del inicio del Metrocable J.'},
+ {id:'c14',t:'alumbrado',m:'Medellín',n:'Parque de El Poblado (Comuna 14)',lat:6.2105,lng:-75.5710,metro:'Poblado',acc:'si',e:'c',s:'et',d:'Parque fundacional de El Poblado.'},
+ {id:'c15',t:'alumbrado',m:'Medellín',n:'Cristo Rey (Comuna 15, Guayabal)',lat:6.2195,lng:-75.5890,metro:'Aguacatala, más bus',acc:'si',e:'c',s:'et',d:'Alumbrado de barrio en Guayabal.'},
+ {id:'c16',t:'alumbrado',m:'Medellín',n:'Parque de Belén (Comuna 16)',lat:6.2300,lng:-75.6040,metro:'Metroplús por la calle 30',acc:'si',e:'c',s:'et',d:'Parque principal de Belén, con mucha vida de barrio.'},
+ {id:'k1',t:'alumbrado',m:'Corregimiento',n:'Altavista',lat:6.2215,lng:-75.6290,metro:'',acc:'parcial',e:'c',s:'et',d:'Corregimiento rural al occidente; se sube en bus o taxi.'},
+ {id:'k2',t:'alumbrado',m:'Corregimiento',n:'San Antonio de Prado',lat:6.1840,lng:-75.6560,metro:'',acc:'parcial',e:'c',s:'et',d:'Parque principal del corregimiento, en la ladera suroccidental.'},
+ {id:'k3',t:'alumbrado',m:'Corregimiento',n:'San Cristóbal',lat:6.2790,lng:-75.6370,metro:'',acc:'si',e:'c',s:'et',d:'Parque del corregimiento, camino al occidente antioqueño.'},
+ {id:'k4',t:'alumbrado',m:'Corregimiento',n:'Santa Elena',lat:6.2097,lng:-75.5003,metro:'',carro:1,acc:'parcial',neb:1,e:'c',s:'et',d:'Tierra silletera, en lo alto del oriente. Hace frío y se nubla rápido.'},
+ {id:'k5',t:'alumbrado',m:'Corregimiento',n:'San Sebastián de Palmitas',lat:6.3440,lng:-75.6880,metro:'',carro:1,acc:'parcial',neb:1,e:'c',s:'et',d:'El corregimiento más lejano: al otro lado de la montaña, a más de una hora.'},
+ {id:'e1',t:'alumbrado',m:'Envigado',n:'Parque principal de Envigado',lat:6.1716,lng:-75.5915,metro:'Envigado, más caminata',acc:'si',e:'c',s:'ee',star:1,d:'Centro de "Donde nace la Navidad": árbol de regalos, pesebre y camino de velas, con más de 7.000 figuras en el municipio.'},
+ {id:'e2',t:'alumbrado',m:'Envigado',n:'Intercambio Los Fundadores',lat:6.1775,lng:-75.5815,metro:'',acc:'si',e:'c',s:'ee',d:'Ángeles y estrellas sobre el intercambio vial.'},
+ {id:'e3',t:'alumbrado',m:'Envigado',n:'Parque Cultural Débora Arango',lat:6.1685,lng:-75.5840,metro:'Envigado, más bus',acc:'si',e:'c',s:'ee',d:'Uno de los espacios iluminados del recorrido de unos 9 km.'},
+ {id:'e4',t:'alumbrado',m:'Envigado',n:'Quebrada La Ayurá',lat:6.1745,lng:-75.5860,metro:'Envigado, más caminata',acc:'si',e:'c',s:'ee',d:'Tramo iluminado sobre la quebrada, cerca del centro.'},
+ {id:'s1',t:'alumbrado',m:'Sabaneta',n:'Parque principal e iglesia de Sabaneta',lat:6.1511,lng:-75.6166,metro:'Sabaneta, más bus o taxi',acc:'si',e:'c',s:'ee',d:'Figuras de gran formato, globos aerostáticos y moños rojos. Hay cierres viales en el centro hasta el 15 de enero de 2027.'},
+ {id:'s2',t:'alumbrado',m:'Sabaneta',n:'Glorieta de la carrera 43',lat:6.1560,lng:-75.6060,metro:'Sabaneta',acc:'si',e:'c',s:'ee',d:'Glorieta iluminada en la entrada al municipio.'},
+ {id:'i1',t:'alumbrado',m:'Itagüí',n:'Parque principal de Itagüí',lat:6.1716,lng:-75.6113,metro:'Itagüí, más bus o taxi',acc:'si',e:'p',s:'ant',d:'Tradicionalmente concentra los alumbrados y la fiesta de encendido del municipio.'},
+ {id:'l1',t:'alumbrado',m:'La Estrella',n:'Parque principal de La Estrella',lat:6.1580,lng:-75.6430,metro:'La Estrella, más bus',acc:'parcial',e:'p',s:'ant',d:'Alumbrado tradicional; en 2024 también hubo luces en La Tablaza y Pueblo Viejo.'},
+ {id:'ca1',t:'alumbrado',m:'Caldas',n:'Parque principal de Caldas',lat:6.0915,lng:-75.6360,metro:'',acc:'si',e:'p',s:'ant',d:'Suele ser el último municipio del valle en encender.'},
+ {id:'b1',t:'alumbrado',m:'Bello',n:'Parque Santander, Bello',lat:6.3373,lng:-75.5582,metro:'Bello',acc:'si',e:'p',s:'ant',d:'Escenario tradicional del encendido; en 2025 tuvo proyecciones de mapping.'},
+ {id:'co1',t:'alumbrado',m:'Copacabana',n:'Parque principal de Copacabana',lat:6.3480,lng:-75.5090,metro:'',acc:'si',e:'p',s:'ant',d:'Copacabana ha tenido dos montajes: el del centro y el del sector Villanueva.'},
+ {id:'g1',t:'alumbrado',m:'Girardota',n:'Parque principal de Girardota',lat:6.3780,lng:-75.4450,metro:'',acc:'si',e:'p',s:'ant',d:'Alumbrado tradicional del parque, junto a la basílica.'},
+ {id:'ba1',t:'alumbrado',m:'Barbosa',n:'Parque Diego Echavarría Misas, Barbosa',lat:6.4385,lng:-75.3330,metro:'',carro:1,acc:'si',e:'p',s:'ant',d:'En ediciones pasadas hubo luces en el parque, la entrada al pueblo y la calle del comercio.'},
+ {id:'m1',t:'mirador',m:'Medellín',n:'Pueblito Paisa (Cerro Nutibara)',lat:6.2363,lng:-75.5796,metro:'Industriales, más taxi al cerro',acc:'si',e:'n',s:'ref',d:'El mirador más cercano al recorrido del río.'},
+ {id:'m2',t:'mirador',m:'Medellín',n:'Cerro La Asomadera',lat:6.2373,lng:-75.5606,metro:'',acc:'parcial',e:'n',s:'ref',d:'Vista al centro desde unos 1.610 m. Verifica si abre de noche.'},
+ {id:'m3',t:'mirador',m:'Medellín',n:'Mirador de Las Palmas',lat:6.2180,lng:-75.5480,metro:'',carro:1,acc:'si',neb:1,e:'n',s:'ref',d:'Vista amplia del valle desde la vía al aeropuerto; se nubla rápido en diciembre.'},
+ {id:'m4',t:'mirador',m:'Medellín',n:'Metrocable Línea K',lat:6.2880,lng:-75.5470,metro:'Acevedo hacia Santo Domingo',acc:'si',cub:1,e:'n',s:'ref',d:'Mirador en movimiento y bajo techo; arriba está el alumbrado de Santo Domingo. Verifica el horario nocturno.'},
+ {id:'m5',t:'mirador',m:'Medellín',n:'Metrocable Línea J',lat:6.2640,lng:-75.6230,metro:'San Javier hacia La Aurora',acc:'si',cub:1,e:'n',s:'ref',d:'Sube desde San Javier por la ladera occidental. Verifica el horario nocturno.'},
+ {id:'m6',t:'mirador',m:'Bello',n:'San Félix',lat:6.3640,lng:-75.6010,metro:'',carro:1,acc:'parcial',neb:1,e:'n',s:'ref',d:'Zona de parapente sobre Bello; de noche se ve el valle iluminado de punta a punta.'},
+ {id:'f1',t:'comida',m:'Envigado',n:'Corredor Navideño de Envigado',lat:6.1722,lng:-75.5905,metro:'Envigado, más caminata',acc:'si',e:'c',s:'ee',d:'Más de 500 emprendedores en el parque principal. Lunes a jueves hasta las 11:50 p. m.; viernes a domingo hasta las 2 a. m.'},
+ {id:'f2',t:'comida',m:'Envigado',n:'Calle de la Buena Mesa',lat:6.1735,lng:-75.5870,metro:'Envigado',acc:'si',e:'c',s:'ee',d:'Iluminada este año; restaurantes a pasos del parque.'},
+ {id:'f3',t:'comida',m:'Medellín',n:'Fondas del Pueblito Paisa',lat:6.2366,lng:-75.5790,metro:'Industriales, más taxi',acc:'si',e:'n',s:'ref',d:'Buñuelo y natilla con vista.'},
+ {id:'f4',t:'comida',m:'Sabaneta',n:'Alrededores del parque de Sabaneta',lat:6.1520,lng:-75.6158,metro:'Sabaneta',acc:'si',e:'n',s:'ref',d:'Chorizo, arepa y obleas frente a la iglesia.'},
+ {id:'f5',t:'comida',m:'Corregimiento',n:'Restaurantes de la vía a Santa Elena',lat:6.2140,lng:-75.5150,metro:'',carro:1,acc:'parcial',neb:1,e:'n',s:'ref',d:'Chocolate caliente y arepa de chócolo con frío de montaña.'}
+];
+const O=[
+ {id:'laureles',n:'Laureles',lat:6.2450,lng:-75.5950},{id:'poblado',n:'El Poblado',lat:6.2087,lng:-75.5675},
+ {id:'centro',n:'el Centro',lat:6.2490,lng:-75.5680},{id:'belen',n:'Belén',lat:6.2310,lng:-75.6040},
+ {id:'robledo',n:'Robledo',lat:6.2780,lng:-75.5960},{id:'eafit',n:'EAFIT',lat:6.2005,lng:-75.5785},
+ {id:'envigado',n:'Envigado',lat:6.1716,lng:-75.5915},{id:'itagui',n:'Itagüí',lat:6.1716,lng:-75.6113},
+ {id:'sabaneta',n:'Sabaneta',lat:6.1511,lng:-75.6166},{id:'bello',n:'Bello',lat:6.3373,lng:-75.5582}
+];
+const QUIEN={solo:'Solo o sola',pareja:'En pareja',ninos:'Con niños',mayores:'Con adultos mayores',parche:'En parche'};
+const TRANS={metro:'Metro y a pie',carro:'Carro',taxi:'Taxi o app'};
+const CLIMA={despejado:'Despejado',oriente:'Lluvia en el oriente',todo:'Lluvia en todo el valle'};
+const TIPO={alumbrado:'Alumbrado',mirador:'Mirador',comida:'Antojo'};
+const EST={c:'Confirmado 2026',p:'Por confirmar 2026',n:''};
+const COL={alumbrado:'#ffc94d',mirador:'#3fd9cf',comida:'#ff6b9a'};
+const MORD=['Medellín','Corregimiento','Envigado','Sabaneta','Itagüí','La Estrella','Caldas','Bello','Copacabana','Girardota','Barbosa'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const muni=p=>p.m==='Corregimiento'?'Medellín (corregimiento)':p.m;
+const mapsQ=p=>`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+let route=null,sample=null,ctl=null,MAP=null;
+const must=new Set();
+const L={c:true,p:true,mirador:true,comida:true};
+const layerOf=p=>p.t==='alumbrado'?p.e:p.t;
+
+const chips=(id,obj,def)=>{$(id).innerHTML=Object.entries(obj).map(([k,v])=>`<label class="chip"><input type="radio" name="${id}" value="${k}"${k===def?' checked':''}><span>${v}</span></label>`).join('')};
+$('org').innerHTML=O.map(o=>`<option value="${o.id}">${o.n==='el Centro'?'Centro':o.n}</option>`).join('');
+chips('quien',QUIEN,'mayores');chips('trans',TRANS,'metro');chips('clima',CLIMA,'oriente');
+const nC=P.filter(p=>p.t==='alumbrado'&&p.e==='c').length,nP=P.filter(p=>p.t==='alumbrado'&&p.e==='p').length;
+$('cnt').innerHTML=`<b>En el mapa:</b> ${nC} alumbrados confirmados, ${nP} por confirmar, ${P.filter(p=>p.t==='mirador').length} miradores`;
+$('lay').innerHTML=[['c','Alumbrados 2026',COL.alumbrado,nC],['p','Por confirmar','#a88a4a',nP],['mirador','Miradores',COL.mirador,P.filter(p=>p.t==='mirador').length],['comida','Antojos',COL.comida,P.filter(p=>p.t==='comida').length]].map(([k,t,c,n])=>`<button type="button" data-k="${k}" aria-pressed="true"><i style="background:${c}"></i>${t} (${n})</button>`).join('');
+$('tb').innerHTML=P.slice().sort((a,b)=>MORD.indexOf(a.m)-MORD.indexOf(b.m)).map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(muni(p))}</td><td>${TIPO[p.t]}</td><td>${p.e==='c'?'Confirmado':p.e==='p'?'Por confirmar':'—'}</td><td>${esc(S[p.s])}</td></tr>`).join('');
+
+const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
+const opts=()=>({o:O.find(x=>x.id===$('org').value)||O[0],hora:$('hora').value||'19:00',quien:val('quien'),trans:val('trans'),clima:val('clima'),dur:+$('dur').value,extra:$('extra').value.trim().slice(0,300)});
+function km(a,b){const r=Math.PI/180,dla=(b.lat-a.lat)*r,dlo=(b.lng-a.lng)*r;const h=Math.sin(dla/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dlo/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+function ok(p,f){if(f.trans==='metro'&&p.carro)return false;if(f.quien==='mayores'&&p.acc!=='si')return false;if(f.quien==='ninos'&&p.acc==='no')return false;if(f.clima!=='despejado'&&p.neb)return false;return true}
+const toMin=h=>{const[a,b]=String(h).split(':').map(Number);return a*60+b};
+const hhmm=m=>{m=Math.round(m/5)*5;return `${Math.floor(m/60)%24}:${String(m%60).padStart(2,'0')}`};
+const h12=h=>{const[a,b]=h.split(':').map(Number);return `${(a+11)%12+1}:${String(b).padStart(2,'0')} ${a>=12?'p. m.':'a. m.'}`};
+const stay={alumbrado:35,comida:30,mirador:40};
+const travel=(a,b,f)=>Math.max(10,km(a,b)/(f.trans==='metro'?18:15)*60+8);
+function tipFor(p,f){
+  const pre=p.e==='p'?'Por confirmar en 2026: verifica antes de ir. ':'';
+  if(p.t==='alumbrado')return pre+(p.star?'Es lo imperdible de este año; ve con calma y sin afán.':f.quien==='ninos'?'Antes de las 8 p. m. hay menos gente para coches y niños.':'Entre semana y temprano suele haber menos gente.');
+  if(p.t==='comida')return 'Pide para compartir y sigue: el mirador es la última parada.';
+  return p.cub?'Súbete del lado del valle para la mejor vista.':'Lleva chaqueta: arriba hace más frío.';
+}
+function timeFill(stops,f){let t=toMin(f.hora),prev=f.o;for(const s of stops){const est=t+travel(prev,s.p,f);t=s.hora?Math.max(toMin(s.hora),toMin(f.hora)):est;s.hora=hhmm(t);t+=stay[s.p.t];prev=s.p}return stops}
+const near=(arr,from,wt)=>arr.slice().sort((a,b)=>km(from,a)*(wt?wt(a):1)-km(from,b)*(wt?wt(b):1))[0];
+function fallback(f){
+  const need=f.dur<=2?1:f.dur>=4?3:2,mp=[...must].map(id=>byId[id]).filter(Boolean);
+  const sel=mp.filter(p=>p.t==='alumbrado'),has=id=>sel.some(p=>p.id===id);
+  if(f.dur>=3&&!sel.some(p=>p.star)){const s=near(P.filter(p=>p.star&&ok(p,f)),sel.at(-1)||f.o);if(s)sel.push(s)}
+  let cur=sel.at(-1)||f.o;
+  while(sel.length<need){const c=near(P.filter(p=>p.t==='alumbrado'&&ok(p,f)&&!has(p.id)),cur,p=>p.e==='p'?1.6:1);if(!c)break;sel.push(c);cur=c}
+  const ord=[],rest=sel.slice();let at=f.o;while(rest.length){rest.sort((a,b)=>km(at,a)-km(at,b));at=rest.shift();ord.push(at)}
+  const C=mp.find(p=>p.t==='comida')||near(P.filter(p=>p.t==='comida'&&ok(p,f)),at);if(C){ord.push(C);at=C}
+  const mm=mp.filter(p=>p.t==='mirador');let mi=mm.length?mm:P.filter(p=>p.t==='mirador'&&ok(p,f));
+  if(!mm.length&&f.clima==='todo'){const c=mi.filter(p=>p.cub);if(c.length)mi=c}
+  const M=near(mi,at);if(M)ord.push(M);
+  const stops=timeFill(ord.map(p=>({p,hora:null,por:p.d,tip:tipFor(p,f)})),f),last=ord.at(-1);
+  const pb={despejado:'Si empieza a llover, cambia el mirador por un Metrocable (línea K o J): vas bajo techo y sigues viendo el valle.',oriente:'Dejamos por fuera Las Palmas y Santa Elena por la neblina. Si se despeja y vas en carro, Las Palmas es la mejor vista del valle.',todo:'Ruta corta y pegada al Metro. Si arrecia, quédate en el alumbrado más cercano a una estación y cierra en un Metrocable, que va bajo techo.'}[f.clima];
+  return{titulo:`De ${f.o.n} a ${last?last.n:'tu mirador'}`,resumen:`${stops.length} paradas pensadas para ir ${QUIEN[f.quien].toLowerCase()}, en ${TRANS[f.trans].toLowerCase()}.`,stops,planb:pb,trans:'',src:'fb'};
+}
+function prompt(f){
+  const data=P.map(p=>({id:p.id,tipo:p.t,nombre:p.n,municipio:muni(p),estado_2026:p.e==='c'?'confirmado':p.e==='p'?'por_confirmar':'no_aplica',metro:p.metro||null,necesita_carro:!!p.carro,accesible:p.acc,riesgo_neblina:!!p.neb,bajo_techo:!!p.cub,dato:p.d,km_desde_origen:+km(f.o,p).toFixed(1)}));
+  const mp=[...must].map(id=>byId[id]).filter(Boolean);
+  return `Eres un guía paisa que arma rutas para ver los alumbrados navideños 2026 del Valle de Aburrá. Arma UNA ruta para esta persona usando SOLO los lugares de la lista.
+
+Contexto 2026: los Alumbrados EPM de Medellín ("Un mundo de experiencias en Navidad") van del 27 de noviembre de 2026 al 11 de enero de 2027, de 6 p. m. a 12 a. m. Lo imperdible es el recorrido de 1,5 km por el río entre el puente de Guayaquil (r1) y el Edificio EPM (r2), con 14 carrozas y 9 pabellones de regiones del mundo.
+
+Persona:
+- Sale de: ${f.o.n}
+- Hora de salida: ${f.hora}
+- Va: ${QUIEN[f.quien]}
+- Se mueve en: ${TRANS[f.trans]}
+- Clima: ${CLIMA[f.clima]}
+- Tiempo disponible: ${f.dur} horas
+- Lugares que quiere sí o sí: ${mp.length?mp.map(p=>p.n+' ('+p.id+')').join(', '):'ninguno'}
+- Nota de la persona: ${f.extra||'ninguna'}
+
+Reglas:
+1. Entre 3 y 7 paradas, en un orden lógico de recorrido, sin devolverse.
+2. Incluye todos los lugares que quiere sí o sí. Si alguno choca con las reglas, inclúyelo igual y explica el riesgo en su tip.
+3. La última parada debe ser de tipo "mirador". Máximo una parada de tipo "comida".
+4. Si se mueve en Metro, no uses lugares con necesita_carro=true.
+5. Con adultos mayores usa solo accesible="si". Con niños evita accesible="no".
+6. Si llueve, evita riesgo_neblina=true. Si llueve en todo el valle, prefiere bajo_techo y una ruta corta cerca del Metro.
+7. Prefiere estado_2026="confirmado". Si usas uno "por_confirmar", dilo en su tip.
+8. La ruta debe caber en el tiempo disponible. Pon horas realistas (formato 24 h, HH:MM) con tráfico de diciembre.
+9. No inventes horarios, precios ni datos que no estén en la lista.
+10. Español colombiano cercano, con un toque paisa, sin exagerar. Frases cortas.
+
+Lugares (JSON):
+${JSON.stringify(data)}
+
+Responde SOLO con un objeto JSON con esta forma:
+{"titulo":"máximo 8 palabras","resumen":"1 o 2 frases","paradas":[{"id":"r1","hora":"19:20","por_que":"1 frase: por qué esta parada para esta persona","tip":"1 consejo práctico corto"}],"plan_b":"1 o 2 frases: qué cambiar si llueve o se nubla","transporte":"1 frase: cómo moverse entre paradas"}`;
+}
+function fromClaude(v,f){
+  if(!v||!Array.isArray(v.paradas))throw{code:'shape'};
+  const seen=new Set();
+  const st=v.paradas.filter(s=>s&&byId[s.id]&&!seen.has(s.id)&&seen.add(s.id)).slice(0,7).map(s=>({p:byId[s.id],hora:/^\d{1,2}:\d{2}$/.test(s.hora)?s.hora:null,por:String(s.por_que||byId[s.id].d),tip:String(s.tip||'')}));
+  if(st.length<2)throw{code:'shape'};
+  if(st.at(-1).p.t!=='mirador'){const m=fallback(f).stops.at(-1);if(m&&!seen.has(m.p.id))st.push({p:m.p,hora:null,por:m.por,tip:m.tip})}
+  return{titulo:String(v.titulo||'Tu ruta de alumbrados'),resumen:String(v.resumen||''),stops:timeFill(st,f),planb:String(v.plan_b||fallback(f).planb),trans:String(v.transporte||''),src:'claude'};
+}
+function render(r,f,fly){
+  route={r,f};
+  $('src').textContent=r.src==='claude'?'Armada por Claude':'Ruta de respaldo, sin Claude';
+  $('src').className=r.src==='claude'?'cl':'';
+  $('rt').textContent=r.titulo;
+  $('rs').textContent=[r.resumen,r.trans].filter(Boolean).join(' ');
+  $('stops').innerHTML=r.stops.map((s,i)=>`<li class="stop k-${s.p.t}"><div class="t">${esc(h12(s.hora))}</div><div><div class="hd"><span class="n">${i+1}</span><h3>${esc(s.p.n)}</h3></div><p class="tag">${TIPO[s.p.t]} · ${esc(muni(s.p))}${s.p.e!=='n'?' · '+EST[s.p.e]:''} · ${s.p.metro?'Metro: '+esc(s.p.metro):'Sin Metro: carro, bus o taxi'}</p><p>${esc(s.por)}</p>${s.tip?`<p class="tip">${esc(s.tip)}</p>`:''}<a href="${mapsQ(s.p)}" target="_blank" rel="noopener">Ver en Maps</a></div></li>`).join('');
+  $('pb').textContent=r.planb;
+  const ps=r.stops.map(s=>s.p),last=ps.at(-1),mid=ps.slice(0,-1);
+  $('gm').href=`https://www.google.com/maps/dir/?api=1&origin=${f.o.lat},${f.o.lng}&destination=${last.lat},${last.lng}`+(mid.length?`&waypoints=${encodeURIComponent(mid.map(p=>p.lat+','+p.lng).join('|'))}`:'')+`&travelmode=${f.trans==='metro'?'transit':'driving'}`;
+  $('cpy').textContent='Copiar ruta';
+  if(MAP)MAP.setRoute(r,f,fly);
+}
+function drawMust(){
+  $('must').innerHTML=must.size?[...must].map(id=>`<span class="m">${esc(byId[id].n)}<button type="button" data-rm="${id}" aria-label="Quitar ${esc(byId[id].n)}">×</button></span>`).join(''):'<p class="e">Toca bombillos en el mapa y elige "Incluir en mi ruta".</p>';
+  if(MAP)MAP.marks();
+}
+function toggleMust(id){must.has(id)?must.delete(id):must.add(id);drawMust();if(MAP&&MAP.cardId===id)MAP.card(byId[id])}
+$('must').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b)toggleMust(b.dataset.rm)});
+$('lay').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;L[k]=!L[k];b.setAttribute('aria-pressed',String(L[k]));if(MAP)MAP.marks()});
+
+/* ---------- Mapa 3D ---------- */
+function init3D(){
+  const fail=()=>{$('nogl').style.display='grid';$('gl').style.display='none';document.querySelector('.ctl').style.display='none';return null};
+  if(!window.THREE||!THREE.OrbitControls)return fail();
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true})}catch(e){return fail()}
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fig=$('fig'),ov=$('ov'),tt=$('tt');
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  const scene=new THREE.Scene();scene.background=new THREE.Color('#120a1c');scene.fog=new THREE.FogExp2('#120a1c',.026);
+  const camera=new THREE.PerspectiveCamera(42,1,.1,250);
+  const LAT0=6.25,LNG0=-75.57,KX=111.32*Math.cos(LAT0*Math.PI/180),KZ=110.57,VEX=2.5;
+  const XZ=(a,g)=>[(g-LNG0)*KX,-(a-LAT0)*KZ];
+  const RV=[[6.07,-75.645],[6.092,-75.637],[6.12,-75.628],[6.14,-75.62],[6.16,-75.607],[6.185,-75.592],[6.21,-75.579],[6.235,-75.574],[6.255,-75.572],[6.28,-75.565],[6.31,-75.556],[6.335,-75.548],[6.35,-75.525],[6.36,-75.5],[6.375,-75.46],[6.395,-75.42],[6.415,-75.38],[6.435,-75.345],[6.46,-75.315]];
+  const RK=RV.map(([a,g])=>XZ(a,g));
+  const lt=(T,v)=>{if(v<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(v<=T[i][0]){const[a0,b0]=T[i-1],[a1,b1]=T[i];return b0+(b1-b0)*(v-a0)/(a1-a0)}return T[T.length-1][1]};
+  const FLOOR=[[6.07,1800],[6.1,1720],[6.15,1560],[6.25,1480],[6.34,1440],[6.38,1400],[6.44,1300],[6.47,1280]];
+  const HW=[[6.07,.8],[6.15,1.5],[6.2,2.6],[6.3,3],[6.36,1.8],[6.46,1]];
+  const RS=[[6.07,.8],[6.25,1],[6.46,.75]];
+  const CER=[[6.2363,-75.5796,90,.45],[6.2668,-75.5835,150,.55],[6.2373,-75.5606,90,.5]].map(([a,g,h,r])=>{const[x,z]=XZ(a,g);return{x,z,h,r}});
+  function riv(x,z){let best=1e9,lat=LAT0,east=true;for(let i=1;i<RK.length;i++){const[ax,az]=RK[i-1],[bx,bz]=RK[i],dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz;let t=((x-ax)*dx+(z-az)*dz)/l2;t=Math.max(0,Math.min(1,t));const px=ax+dx*t,pz=az+dz*t,d=Math.hypot(x-px,z-pz);if(d<best){best=d;lat=LAT0-pz/KZ;east=(dx*(z-az)-dz*(x-ax))>0}}return{d:best,lat,east}}
+  const hs=(i,j)=>{let n=(Math.imul(i,374761393)+Math.imul(j,668265263))|0;n=Math.imul(n^(n>>>13),1274126177);n^=n>>>16;return((n>>>0)%65536)/65535*2-1};
+  const vn=(x,z)=>{const xi=Math.floor(x),zi=Math.floor(z),fx=x-xi,fz=z-zi,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);const a=hs(xi,zi),b=hs(xi+1,zi),c=hs(xi,zi+1),d=hs(xi+1,zi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+  const fbm=(x,z)=>(vn(x,z)+vn(x*2.03,z*2.03)*.5+vn(x*4.1,z*4.1)*.25+vn(x*8.3,z*8.3)*.125)/1.875;
+  let lastFl=0;
+  function H(x,z){const r=riv(x,z),fl=lt(FLOOR,r.lat),hw=lt(HW,r.lat),rd=r.east?9.5:11,rel=(r.east?1150:1400)*lt(RS,r.lat);let h;
+    if(r.d<=hw)h=fl;else if(r.d<=rd){const t=(r.d-hw)/(rd-hw);h=fl+rel*(t*t*(3-2*t)*.7+t*.3)}else h=Math.max(fl+300,fl+rel-(r.d-rd)*140);
+    h+=fbm(x*.16,z*.16)*260*Math.min(1,Math.max(0,(r.d-hw)/3));
+    for(const c of CER){const q=((x-c.x)**2+(z-c.z)**2)/(2*c.r*c.r);if(q<9)h+=c.h*Math.exp(-q)}
+    lastFl=fl;return h}
+  const Yh=h=>(h-1250)/1000*VEX,yAt=(x,z)=>Yh(H(x,z));
+
+  // terreno
+  const [x0,z0]=XZ(6.46,-75.71),[x1,z1]=XZ(6.07,-75.31),W=x1-x0,D=z1-z0,SEG=200;
+  const tg=new THREE.PlaneGeometry(W,D,SEG,SEG);tg.rotateX(-Math.PI/2);tg.translate(x0+W/2,0,z0+D/2);
+  const tp=tg.attributes.position,tc=new Float32Array(tp.count*3),c=new THREE.Color(),cF=new THREE.Color('#47224f'),cS=new THREE.Color('#3a2256'),cR=new THREE.Color('#1a0f2c');
+  for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i),h=H(x,z);tp.setY(i,Yh(h));const e=Math.max(0,Math.min(1,(h-lastFl)/1300));c.copy(cF).lerp(cS,Math.min(1,e*2.4));if(e>.45)c.lerp(cR,Math.min(1,(e-.45)*1.8));tc[i*3]=c.r;tc[i*3+1]=c.g;tc[i*3+2]=c.b}
+  tg.setAttribute('color',new THREE.BufferAttribute(tc,3));tg.computeVertexNormals();
+  scene.add(new THREE.Mesh(tg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0})));
+  scene.add(new THREE.AmbientLight('#6a4c8c',.38));
+  const moon=new THREE.DirectionalLight('#c9d4ff',1.5);moon.position.set(-18,9,-4);scene.add(moon);
+
+  // texturas
+  const tex=draw=>{const cv=document.createElement('canvas');cv.width=cv.height=64;draw(cv.getContext('2d'));return new THREE.CanvasTexture(cv)};
+  const glowT=tex(x=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
+  const dotT=tex(x=>{x.fillStyle='#fff';x.beginPath();x.arc(32,32,26,0,7);x.fill()});
+  const ringT=tex(x=>{x.strokeStyle='#fff';x.lineWidth=6;x.beginPath();x.arc(32,32,26,0,7);x.stroke()});
+
+  // luces de ciudad
+  let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const URB=[[6.07,.25],[6.12,.5],[6.16,.9],[6.2,1],[6.33,1],[6.37,.5],[6.46,.3]];
+  const lp=[],lc=[],warm=[new THREE.Color('#ffd59a'),new THREE.Color('#fff1dc'),new THREE.Color('#ffb36b')];
+  for(let i=0;i<16000;i++){const x=x0+rnd()*W,z=z0+rnd()*D,r=riv(x,z),hw=lt(HW,r.lat),pr=lt(URB,r.lat)*(r.d<hw+.3?1:Math.exp(-(r.d-hw-.3)/1.5));if(rnd()<pr){lp.push(x,yAt(x,z)+.03,z);const k=rnd(),cc=warm[k<.75?0:k<.9?1:2];lc.push(cc.r,cc.g,cc.b)}}
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));lg.setAttribute('color',new THREE.Float32BufferAttribute(lc,3));
+  scene.add(new THREE.Points(lg,new THREE.PointsMaterial({size:.11,map:glowT,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85})));
+
+  // río
+  const rc=new THREE.CatmullRomCurve3(RK.map(([x,z])=>new THREE.Vector3(x,yAt(x,z)+.04,z)));
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(rc,400,.06,6,false),new THREE.MeshBasicMaterial({color:'#9ad6ff'})));
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(rc,400,.24,8,false),new THREE.MeshBasicMaterial({color:'#7fc8ff',transparent:true,opacity:.14,blending:THREE.AdditiveBlending,depthWrite:false})));
+
+  // marcadores
+  const MK=P.map(p=>{const[x,z]=XZ(p.lat,p.lng),gy=yAt(x,z),top=gy+.55,g=new THREE.Group(),dim=p.e==='p';
+    const sp=(map,col,op,sc)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map,color:col,transparent:true,depthWrite:false,opacity:op,blending:map===glowT?THREE.AdditiveBlending:THREE.NormalBlending}));s.scale.setScalar(sc);s.position.set(x,top,z);g.add(s);return s};
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,gy,z),new THREE.Vector3(x,top,z)]),new THREE.LineBasicMaterial({color:COL[p.t],transparent:true,opacity:.4})));
+    sp(glowT,COL[p.t],dim?.35:.8,dim?.4:.6);sp(dotT,dim?'#a88a4a':COL[p.t],1,.16);const ring=sp(ringT,'#ffffff',1,.5);ring.visible=false;
+    scene.add(g);return{p,g,ring,v:new THREE.Vector3(x,top,z)}});
+  function marks(){for(const k of MK){k.g.visible=L[layerOf(k.p)]!==false;k.ring.visible=must.has(k.p.id)}}
+  marks();
+
+  // etiquetas
+  const TOWNS=[['Medellín',6.262,-75.588],['Bello',6.347,-75.572],['Envigado',6.163,-75.582],['Itagüí',6.18,-75.62],['Sabaneta',6.142,-75.607],['La Estrella',6.15,-75.652],['Caldas',6.082,-75.637],['Copacabana',6.355,-75.505],['Girardota',6.386,-75.445],['Barbosa',6.447,-75.335]];
+  const LB=TOWNS.map(([n,a,g])=>{const[x,z]=XZ(a,g),el=document.createElement('div');el.className='lbl';el.textContent=n;ov.appendChild(el);return{el,v:new THREE.Vector3(x,yAt(x,z)+1.1,z),w:n.length*7.5}});
+  let BD=[];
+
+  // controles
+  const controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=1.32;controls.minDistance=2.5;controls.maxDistance=60;controls.autoRotateSpeed=.6;
+  const HOME={p:new THREE.Vector3(-11,10.5,19),t:new THREE.Vector3(1.5,1,-3)};
+  camera.position.copy(HOME.p);controls.target.copy(HOME.t);controls.update();
+  let anim=null;
+  function fly(p,t,ms=1500){if(RM){camera.position.copy(p);controls.target.copy(t);controls.update();return}const p0=camera.position.clone(),t0=controls.target.clone(),s=performance.now();anim=now=>{let k=Math.min(1,(now-s)/ms);k=k<.5?2*k*k:1-(-2*k+2)**2/2;camera.position.lerpVectors(p0,p,k);controls.target.lerpVectors(t0,t,k);if(k>=1)anim=null}}
+  controls.addEventListener('start',()=>{anim=null});
+
+  // ruta
+  let RG=null,bulbs=null,base=[];const tmp=new THREE.Color();
+  function clearRoute(){if(RG){scene.remove(RG);RG.traverse(o=>{if(o.geometry)o.geometry.dispose()});RG=null;bulbs=null}for(const b of BD)b.el.remove();BD=[]}
+  function wp(p){const[x,z]=XZ(p.lat,p.lng);return new THREE.Vector3(x,yAt(x,z)+.6,z)}
+  function setRoute(r,f,doFly){
+    clearRoute();RG=new THREE.Group();
+    const pts=[wp(f.o),...r.stops.map(s=>wp(s.p))],bp=[],cols=['#ff5266','#ffc94d','#3fd9cf','#ff6b9a','#b9a7ff'];
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],L2=a.distanceTo(b),m=a.clone().add(b).multiplyScalar(.5);m.y+=.5+L2*.12;
+      const cv=new THREE.QuadraticBezierCurve3(a,m,b),n=Math.max(6,Math.round(L2/.32)),sp=cv.getPoints(n);
+      for(const q of sp)q.y=Math.max(q.y,yAt(q.x,q.z)+.3);
+      RG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(sp),new THREE.LineBasicMaterial({color:'#efe0fa',transparent:true,opacity:.55})));
+      for(let j=1;j<sp.length-1;j++)bp.push(sp[j])}
+    bulbs=new THREE.InstancedMesh(new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial(),Math.max(1,bp.length));
+    const mt=new THREE.Matrix4();base=bp.map((q,i)=>{mt.makeTranslation(q.x,q.y,q.z);bulbs.setMatrixAt(i,mt);const cc=new THREE.Color(cols[i%cols.length]);bulbs.setColorAt(i,cc);return cc});
+    bulbs.count=bp.length;RG.add(bulbs);
+    const glow=(v,col,s)=>{const g=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));g.scale.setScalar(s);g.position.copy(v);RG.add(g)};
+    glow(pts[0],'#ffffff',.6);r.stops.forEach((s,i)=>glow(pts[i+1],COL[s.p.t],.8));
+    scene.add(RG);
+    const mkB=(txt,col,v,cls)=>{const el=document.createElement('div');el.className='badge'+(cls?' '+cls:'');el.textContent=txt;if(col){el.style.background=col;el.style.color='#1b0f26'}ov.appendChild(el);BD.push({el,v:v.clone().setY(v.y+.35)})};
+    mkB('Tú','',pts[0],'o');r.stops.forEach((s,i)=>mkB(String(i+1),COL[s.p.t],pts[i+1]));
+    if(doFly)fitRoute();
+  }
+  function fitRoute(){if(!RG||!route)return;const pts=[wp(route.f.o),...route.r.stops.map(s=>wp(s.p))],box=new THREE.Box3().setFromPoints(pts),ce=box.getCenter(new THREE.Vector3()),R=Math.max(1.5,box.getSize(new THREE.Vector3()).length()/2);
+    const dir=camera.position.clone().sub(controls.target).normalize();if(dir.y<.45){dir.y=.45;dir.normalize()}fly(ce.clone().add(dir.multiplyScalar(R*2.8+6)),ce)}
+
+  // tarjeta y selección
+  const api={setRoute,marks,cardId:null,busy:false,card:null};
+  function card(p){api.cardId=p.id;$('cn').textContent=p.n;
+    $('cp2').innerHTML=`<span class="pill">${TIPO[p.t]}</span><span class="pill">${esc(muni(p))}</span>${p.e!=='n'?`<span class="pill ${p.e}">${EST[p.e]}</span>`:''}`;
+    $('cd').textContent=p.d;$('cm').textContent=(p.metro?'Metro: '+p.metro:'Sin Metro: carro, bus o taxi')+' · Fuente: '+S[p.s];
+    $('cinc').textContent=must.has(p.id)?'Quitar de mi ruta':'Incluir en mi ruta';$('cmap').href=mapsQ(p);$('card').classList.add('on')}
+  api.card=card;
+  $('cx').addEventListener('click',()=>{$('card').classList.remove('on');api.cardId=null});
+  $('cinc').addEventListener('click',()=>{if(api.cardId)toggleMust(api.cardId)});
+  const pv=new THREE.Vector3();let SW=1,SH=1;
+  const scr=v=>{pv.copy(v).project(camera);return pv.z>1?null:{x:(pv.x+1)/2*SW,y:(1-pv.y)/2*SH}};
+  function pick(cx,cy,rad){let best=null,bd=rad;for(const k of MK){if(!k.g.visible)continue;const s=scr(k.v);if(!s)continue;const d=Math.hypot(s.x-cx,s.y-cy);if(d<bd){bd=d;best=k}}return best}
+  const cvs=renderer.domElement;let down=null;
+  cvs.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});
+  cvs.addEventListener('pointerup',e=>{if(!down)return;const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(mv>6)return;const rc=cvs.getBoundingClientRect(),k=pick(e.clientX-rc.left,e.clientY-rc.top,e.pointerType==='mouse'?18:28);if(k)card(k.p)});
+  cvs.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons){tt.style.display='none';return}const rc=cvs.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top,k=pick(x,y,16);cvs.style.cursor=k?'pointer':'grab';if(k){tt.textContent=k.p.n;tt.style.display='block';tt.style.transform=`translate(${Math.min(x+14,SW-tt.offsetWidth-6)}px,${y-34}px)`}else tt.style.display='none'});
+  cvs.addEventListener('pointerleave',()=>{tt.style.display='none'});
+
+  $('home').addEventListener('click',()=>fly(HOME.p.clone(),HOME.t.clone()));
+  $('fit').addEventListener('click',fitRoute);
+  $('rot').addEventListener('click',e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.setAttribute('aria-pressed',String(controls.autoRotate));e.currentTarget.textContent=controls.autoRotate?'Parar':'Girar'});
+
+  const ro=new ResizeObserver(()=>{SW=fig.clientWidth;SH=fig.clientHeight;renderer.setSize(SW,SH,false);camera.aspect=SW/SH;camera.updateProjectionMatrix()});ro.observe(fig);
+  const place=(o,ax,ay)=>{const s=scr(o.v);if(!s||s.x<-40||s.y<-40||s.x>SW+40||s.y>SH+40){o.el.style.display='none';return}o.el.style.display='';o.el.style.transform=`translate(${s.x}px,${s.y}px) translate(${ax},${ay})`};
+  function loop(now){
+    if(anim)anim(now);controls.update();
+    if(bulbs&&base.length&&!RM){const sp=api.busy?9:2.6,t=now/1000;for(let i=0;i<base.length;i++){tmp.copy(base[i]).multiplyScalar(.3+.7*(.5+.5*Math.sin(t*sp+i*.9)));bulbs.setColorAt(i,tmp)}bulbs.instanceColor.needsUpdate=true}
+    const small=SW<520;for(const l of LB){if(small&&!/Medellín|Bello|Envigado|Barbosa/.test(l.el.textContent)){l.el.style.display='none';continue}place(l,'-50%','-100%')}
+    for(const b of BD)place(b,'-50%','-120%');
+    renderer.render(scene,camera);requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+  return api;
+}
+try{MAP=init3D()}catch(e){console.error(e);MAP=null;$('nogl').style.display='grid'}
+drawMust();
+
+/* ---------- Claude ---------- */
+const st=t=>{$('st').textContent=t};
+const busy=on=>{$('app').classList.toggle('busy',on);$('go').disabled=on;$('demo').disabled=on;if(MAP)MAP.busy=on};
+const MSG={rate_limited:'Claude está ocupado o llegaste al límite de uso. Te dejo la ruta de respaldo; intenta en un rato.',not_granted:'No se dio permiso para usar Claude. Te dejo la ruta de respaldo.',session_expired:'Tu sesión de Claude expiró: vuelve a iniciar sesión. Mientras tanto, la ruta de respaldo.',invalid_json:'La respuesta de Claude llegó incompleta. Te dejo la ruta de respaldo; intenta de nuevo.',refused:'Claude no armó esta ruta. Prueba cambiando la nota. Te dejo la de respaldo.'};
+const OFF=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'];
+const noClaude=()=>{sample=null;$('go').textContent='Armar ruta (sin Claude)'};
+async function go(){
+  const f=opts();
+  if(!sample){render(fallback(f),f,true);st('Claude no está disponible en esta vista. Te muestro la ruta de respaldo.');return}
+  ctl=new AbortController();busy(true);st('Claude está armando tu ruta. Puede tardar hasta un minuto…');
+  try{const v=await sample.json(prompt(f),{signal:ctl.signal});render(fromClaude(v,f),f,true);st('Listo: ruta armada por Claude.')}
+  catch(e){const c=e&&e.code;if(c==='cancelled'){st('Detenido. La ruta anterior sigue en pantalla.')}else{render(fallback(f),f,true);st(MSG[c]||'Claude no respondió bien esta vez. Te dejo la ruta de respaldo; puedes intentar de nuevo.');if(OFF.includes(c))noClaude()}}
+  finally{busy(false)}
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();go()});
+$('stop').addEventListener('click',()=>ctl?.abort());
+$('demo').addEventListener('click',()=>{
+  $('org').value='laureles';$('hora').value='19:00';$('dur').value='3';$('extra').value='Voy con mi mamá de 70 años; queremos buñuelos y ver las carrozas del río.';
+  for(const[n,v]of[['quien','mayores'],['trans','metro'],['clima','oriente']])document.querySelector(`input[name=${n}][value=${v}]`).checked=true;
+  go();
+});
+$('cpy').addEventListener('click',()=>{
+  if(!route)return;const{r,f}=route;
+  const txt=[r.titulo,`Salida: ${f.o.n}, ${h12(f.hora)}`,...r.stops.map((s,i)=>`${i+1}. ${h12(s.hora)} · ${s.p.n} (${TIPO[s.p.t]}). ${s.por}`),`Plan B: ${r.planb}`,$('gm').href].join('\n');
+  navigator.clipboard.writeText(txt).then(()=>{$('cpy').textContent='Copiada'}).catch(()=>st('No se pudo copiar desde aquí.'));
+});
+
+const f0=opts();render(fallback(f0),f0,false);
+st('Esta es una ruta de ejemplo armada sin Claude. Ajusta los datos y toca el botón.');
+(async()=>{try{sample=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){sample=null}if(!sample)noClaude()})();
+}
+</script>
+</body>
+</html>

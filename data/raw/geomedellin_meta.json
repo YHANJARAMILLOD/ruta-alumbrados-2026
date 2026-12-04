@@ -1,0 +1,23 @@
+{
+  "descargado": "2026-12-04T17:36:43",
+  "fuente": "GeoMedellín · Alcaldía de Medellín",
+  "licencia": "CC BY-SA 4.0",
+  "capas": {
+    "estaciones_sitva": {
+      "url": "https://www.medellin.gov.co/servidormapas/rest/services/transporte/VC_Infraest_Gestion_Transporte/MapServer/11",
+      "registros": 81
+    },
+    "comunas_corregimientos": {
+      "url": "https://www.medellin.gov.co/servidormapas/rest/services/mapas_nacionales/VC_Limite_Politico_Admtivo/MapServer/1",
+      "registros": 23
+    },
+    "parques_espacio_publico": {
+      "url": "https://www.medellin.gov.co/servidormapas/rest/services/mapas_nacionales/VC_Infraestructura_Fisica/MapServer/2",
+      "registros": 1507
+    },
+    "poblacion_comunas": {
+      "url": "https://www.medellin.gov.co/servidormapas/rest/services/mapas_nacionales/VC_Distribucion_Poblacional/MapServer/1",
+      "registros": 21
+    }
+  }
+}

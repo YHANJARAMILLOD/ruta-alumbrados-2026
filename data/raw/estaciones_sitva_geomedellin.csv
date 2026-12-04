@@ -1,0 +1,82 @@
+objectid,nombre,linea,estado,tipo,tipo_est,lon,lat
+452,El Pinal,Línea M,3,2,Estación,-75.544476,6.245263
+453,Sena-Pedregal,Línea P,1,2,Estación,-75.567319,6.301883
+454,Doce de Octubre,Línea P,1,2,Estación,-75.575947,6.304248
+455,El Progreso,Línea P,1,2,Estación,-75.582334,6.305999
+456,Acevedo,Línea A,1,1,Estación,-75.558308,6.300272
+457,Tricentenario,Línea A,1,1,Estación,-75.564698,6.290304
+458,Caribe,Línea A,1,1,Estación,-75.569424,6.278329
+459,Universidad,Línea A,1,1,Estación,-75.565794,6.269412
+460,Hospital,Línea A,1,1,Estación,-75.563348,6.263937
+461,Prado,Línea A,1,1,Estación,-75.566163,6.256850
+462,Parque Berrío,Línea A,1,1,Estación,-75.568222,6.250504
+463,San Antonio,Línea A,1,1,Estación,-75.569710,6.247197
+464,Cisneros,Línea B,1,1,Estación,-75.575152,6.249054
+465,Alpujarra,Línea A,1,1,Estación,-75.571409,6.242961
+466,Exposiciones,Línea A,1,1,Estación,-75.573161,6.238420
+467,Industriales,Línea A,1,1,Estación,-75.575547,6.230615
+468,Poblado,Línea A,1,1,Estación,-75.578018,6.212713
+469,Aguacatala,Línea A,1,1,Estación,-75.581625,6.194430
+470,Suramericana,Línea B,1,1,Estación,-75.582943,6.252978
+471,Estadio,Línea B,1,1,Estación,-75.588278,6.253342
+472,Floresta,Línea B,1,1,Estación,-75.597736,6.258716
+473,Santa Lucía,Línea B,1,1,Estación,-75.603794,6.258027
+474,San Javier,Línea B,1,1,Estación,-75.613419,6.256649
+475,Madera,Línea A,1,1,Estación,-75.555282,6.315320
+476,Bello,Línea A,1,1,Estación,-75.553381,6.330538
+477,Niquía,Línea A,1,1,Estación,-75.544312,6.337817
+478,Ayurá,Línea A,1,1,Estación,-75.585616,6.186470
+479,Envigado,Línea A,1,1,Estación,-75.597069,6.174687
+480,Itagüí,Línea A,1,1,Estación,-75.606866,6.162880
+481,Arví,Línea L,1,2,Estación,-75.502972,6.281546
+482,Santo Domingo Savio,Línea K,1,2,Estación,-75.541678,6.293138
+483,Popular,Línea K,1,2,Estación,-75.548161,6.295128
+484,Andalucía,Línea K,1,2,Estación,-75.551897,6.296272
+485,Juan XXIII,Línea J,1,2,Estación,-75.613703,6.265677
+486,Vallejuelos,Línea J,1,2,Estación,-75.614017,6.275357
+487,La Aurora,Línea J,1,2,Estación,-75.614203,6.281093
+488,Universidad de Medellín,Línea 1,1,3,Estación,-75.609308,6.230800
+489,Los Alpes,Línea 1,1,3,Parada,-75.605167,6.231055
+490,La Palma,Línea 1,1,3,Parada,-75.601026,6.231145
+491,Parque Belén,Línea 1,1,3,Parada,-75.596749,6.231363
+492,Rosales,Línea 1,1,3,Parada,-75.590969,6.231564
+493,Fátima,Línea 1,1,3,Parada,-75.586563,6.231681
+494,Nutibara,Línea 1,1,3,Parada,-75.582056,6.231804
+495,Industriales,Línea 1,1,3,Estación,-75.576630,6.230488
+496,Plaza Mayor,Línea 1,1,3,Parada,-75.575345,6.243660
+497,Cisneros-Moda,Línea 1,1,3,Parada,-75.575077,6.250855
+498,Minorista,Línea 1,1,3,Parada,-75.573180,6.256125
+499,Chagualo,Línea 1,1,3,Parada,-75.569170,6.260725
+500,RutaN-UdeA,Línea 1,1,3,Parada,-75.567621,6.263939
+501,San Pedro,Línea 1,1,3,Parada,-75.560178,6.263442
+502,Palos Verdes,Línea 1,1,3,Parada,-75.555874,6.262094
+503,Gardel,Línea 1,1,3,Parada,-75.555011,6.267666
+504,Manrique,Línea 1,1,3,Parada,-75.554053,6.273253
+505,Las Esmeraldas,Línea 1,1,3,Parada,-75.553144,6.278390
+506,Berlín,Línea 1,1,3,Parada,-75.552908,6.282930
+507,Parque Aranjuez,Línea 1,1,3,Parada,-75.556611,6.285199
+508,Sabaneta,Línea A,1,1,Estación,-75.616197,6.157725
+509,La Estrella,Línea A,1,1,Estación,-75.626353,6.152747
+510,Alejandro Echavarría,Línea T-A,1,4,Estación,-75.541733,6.235502
+511,13 de Noviembre,Línea M,3,2,Estación,-75.541395,6.247615
+512,Bicentenario,Línea T-A,1,4,Estación,-75.558779,6.243959
+513,Loyola,Línea T-A,1,4,Estación,-75.545176,6.239066
+514,Oriente,Línea T-A,1,4,Estación,-75.540140,6.233150
+515,Pabellón del Agua EPM,Línea T-A,1,4,Estación,-75.561993,6.245589
+516,Villa Sierra,Línea H,3,2,Estación,-75.528679,6.234875
+517,San José,Línea T-A,1,4,Estación,-75.565386,6.247329
+518,Las Torres,Línea H,3,2,Estación,-75.536372,6.236645
+519,Buenos Aires,Línea T-A,1,4,Estación,-75.553907,6.241403
+520,Miraflores,Línea T-A,1,4,Estación,-75.548991,6.241380
+521,Barrio Colombia,Línea 2,1,3,Paradero,-75.571028,6.228575
+522,Barrio Colombia B,Línea 2,1,3,Paradero,-75.569861,6.228962
+523,San Diego,Línea 2,1,3,Paradero,-75.570072,6.233649
+524,Colón,Línea 2,1,3,Paradero,-75.569887,6.240485
+525,San José,Línea 2,1,3,Paradero,-75.566676,6.246409
+526,La Playa,Línea 2,1,3,Paradero,-75.564469,6.249603
+527,Catedral Metropolitana,Línea 2,1,3,Paradero,-75.562521,6.253022
+528,Prado A,Línea 2,1,3,Paradero,-75.559588,6.258797
+529,Prado B,Línea 2,1,3,Paradero,-75.560373,6.258970
+530,Palos Verdes B,Línea 2,1,3,Paradero,-75.556403,6.263256
+531,Santo Domingo Savio,Línea L,1,2,Estación,-75.541947,6.292761
+772,Acevedo,Línea P,1,2,Estación,-75.558808,6.299549

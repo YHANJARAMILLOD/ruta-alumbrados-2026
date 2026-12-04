@@ -1,0 +1,50 @@
+r1: Río: inicio en el puente de Guayaquil: sin parque oficial que corresponda; coordenada aproximada
+r2: Río: Edificio EPM y Parques del Río: sin parque oficial que corresponda; coordenada aproximada
+v-playa: Avenida La Playa: sin parque oficial que corresponda; coordenada aproximada
+v-palmas: Vía Las Palmas: sin parque oficial que corresponda; coordenada aproximada
+v-70: Carrera 70: sin parque oficial que corresponda; coordenada aproximada
+c01: Santo Domingo (Comuna 1) → "Plazoleta Estación Metro Santo Domingo" (69 m de la aproximación)
+c02: Santa Cruz (Comuna 2): sin parque oficial que corresponda; coordenada aproximada
+c03: Gaitán (Comuna 3, Manrique) → "Parque Jorge Eliécer Gaitán" (1042 m de la aproximación)
+c04: Aranjuez (Comuna 4) → "Parque Aranjuez" (577 m de la aproximación)
+c05: Bulevar de Castilla (Comuna 5): sin parque oficial que corresponda; coordenada aproximada
+c06: Doce de Octubre (Comuna 6): sin parque oficial que corresponda; coordenada aproximada
+c07: Robledo (Comuna 7) → "Parque Robledo" (409 m de la aproximación)
+c08: Villa Hermosa (Comuna 8) → "Parque de Villa Hermosa" (485 m de la aproximación)
+c09: La Milagrosa (Comuna 9) → "Parque La Milagrosa" (372 m de la aproximación)
+c10: Parque de Bolívar (Comuna 10) → "Parque de Bolívar" (171 m de la aproximación)
+c11: Primer Parque de Laureles (Comuna 11) → "1er Parque de Laureles" (193 m de la aproximación)
+c12: La Floresta (Comuna 12) → "Parque La Floresta" (54 m de la aproximación)
+c13: Bulevar de la carrera 99 (Comuna 13): sin parque oficial que corresponda; coordenada aproximada
+c14: Parque de El Poblado (Comuna 14) → "Parque Principal El Poblado" (15 m de la aproximación)
+c15: Cristo Rey (Comuna 15, Guayabal) → "Parque Cristo Rey" (1386 m de la aproximación)
+c16: Parque de Belén (Comuna 16) → "Parque de Belén" (848 m de la aproximación)
+k1: Altavista: sin parque oficial que corresponda; coordenada aproximada
+k2: San Antonio de Prado: sin parque oficial que corresponda; coordenada aproximada
+k3: San Cristóbal: sin parque oficial que corresponda; coordenada aproximada
+k4: Santa Elena: sin parque oficial que corresponda; coordenada aproximada
+k5: San Sebastián de Palmitas: sin parque oficial que corresponda; coordenada aproximada
+e1: Parque principal de Envigado: sin parque oficial que corresponda; coordenada aproximada
+e2: Intercambio Los Fundadores: sin parque oficial que corresponda; coordenada aproximada
+e3: Parque Cultural Débora Arango: sin parque oficial que corresponda; coordenada aproximada
+e4: Quebrada La Ayurá: sin parque oficial que corresponda; coordenada aproximada
+s1: Parque principal e iglesia de Sabaneta: sin parque oficial que corresponda; coordenada aproximada
+s2: Glorieta de la carrera 43: sin parque oficial que corresponda; coordenada aproximada
+i1: Parque principal de Itagüí: sin parque oficial que corresponda; coordenada aproximada
+l1: Parque principal de La Estrella: sin parque oficial que corresponda; coordenada aproximada
+ca1: Parque principal de Caldas: sin parque oficial que corresponda; coordenada aproximada
+b1: Parque Santander, Bello: sin parque oficial que corresponda; coordenada aproximada
+co1: Parque principal de Copacabana: sin parque oficial que corresponda; coordenada aproximada
+g1: Parque principal de Girardota: sin parque oficial que corresponda; coordenada aproximada
+ba1: Parque Diego Echavarría Misas, Barbosa: sin parque oficial que corresponda; coordenada aproximada
+m1: Pueblito Paisa (Cerro Nutibara) → "Parque Ecológico Cerro Nutibara" (67 m de la aproximación)
+m2: Cerro La Asomadera → "Área de Recreación Urbana Cerro La Asomadera" (630 m de la aproximación)
+m3: Mirador de Las Palmas: sin parque oficial que corresponda; coordenada aproximada
+m4: Metrocable Línea K: sin parque oficial que corresponda; coordenada aproximada
+m5: Metrocable Línea J: sin parque oficial que corresponda; coordenada aproximada
+m6: San Félix: sin parque oficial que corresponda; coordenada aproximada
+f1: Corredor Navideño de Envigado: sin parque oficial que corresponda; coordenada aproximada
+f2: Calle de la Buena Mesa: sin parque oficial que corresponda; coordenada aproximada
+f3: Fondas del Pueblito Paisa: sin parque oficial que corresponda; coordenada aproximada
+f4: Alrededores del parque de Sabaneta: sin parque oficial que corresponda; coordenada aproximada
+f5: Restaurantes de la vía a Santa Elena: sin parque oficial que corresponda; coordenada aproximada

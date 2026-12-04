@@ -1,0 +1,650 @@
+[
+ {
+  "nombre": "El Pinal",
+  "linea": "Línea M",
+  "tipo_est": "Estación",
+  "lat": 6.245263,
+  "lon": -75.544476,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Sena-Pedregal",
+  "linea": "Línea P",
+  "tipo_est": "Estación",
+  "lat": 6.301883,
+  "lon": -75.567319,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Doce de Octubre",
+  "linea": "Línea P",
+  "tipo_est": "Estación",
+  "lat": 6.304248,
+  "lon": -75.575947,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "El Progreso",
+  "linea": "Línea P",
+  "tipo_est": "Estación",
+  "lat": 6.305999,
+  "lon": -75.582334,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Acevedo",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.300272,
+  "lon": -75.558308,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Tricentenario",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.290304,
+  "lon": -75.564698,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Caribe",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.278329,
+  "lon": -75.569424,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Universidad",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.269412,
+  "lon": -75.565794,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Hospital",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.263937,
+  "lon": -75.563348,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Prado",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.25685,
+  "lon": -75.566163,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Parque Berrío",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.250504,
+  "lon": -75.568222,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "San Antonio",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.247197,
+  "lon": -75.56971,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Cisneros",
+  "linea": "Línea B",
+  "tipo_est": "Estación",
+  "lat": 6.249054,
+  "lon": -75.575152,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Alpujarra",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.242961,
+  "lon": -75.571409,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Exposiciones",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.23842,
+  "lon": -75.573161,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Industriales",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.230615,
+  "lon": -75.575547,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Poblado",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.212713,
+  "lon": -75.578018,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Aguacatala",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.19443,
+  "lon": -75.581625,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Suramericana",
+  "linea": "Línea B",
+  "tipo_est": "Estación",
+  "lat": 6.252978,
+  "lon": -75.582943,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Estadio",
+  "linea": "Línea B",
+  "tipo_est": "Estación",
+  "lat": 6.253342,
+  "lon": -75.588278,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Floresta",
+  "linea": "Línea B",
+  "tipo_est": "Estación",
+  "lat": 6.258716,
+  "lon": -75.597736,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Santa Lucía",
+  "linea": "Línea B",
+  "tipo_est": "Estación",
+  "lat": 6.258027,
+  "lon": -75.603794,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "San Javier",
+  "linea": "Línea B",
+  "tipo_est": "Estación",
+  "lat": 6.256649,
+  "lon": -75.613419,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Madera",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.31532,
+  "lon": -75.555282,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Bello",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.330538,
+  "lon": -75.553381,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Niquía",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.337817,
+  "lon": -75.544312,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Ayurá",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.18647,
+  "lon": -75.585616,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Envigado",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.174687,
+  "lon": -75.597069,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Itagüí",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.16288,
+  "lon": -75.606866,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Arví",
+  "linea": "Línea L",
+  "tipo_est": "Estación",
+  "lat": 6.281546,
+  "lon": -75.502972,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Santo Domingo Savio",
+  "linea": "Línea K",
+  "tipo_est": "Estación",
+  "lat": 6.293138,
+  "lon": -75.541678,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Popular",
+  "linea": "Línea K",
+  "tipo_est": "Estación",
+  "lat": 6.295128,
+  "lon": -75.548161,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Andalucía",
+  "linea": "Línea K",
+  "tipo_est": "Estación",
+  "lat": 6.296272,
+  "lon": -75.551897,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Juan XXIII",
+  "linea": "Línea J",
+  "tipo_est": "Estación",
+  "lat": 6.265677,
+  "lon": -75.613703,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Vallejuelos",
+  "linea": "Línea J",
+  "tipo_est": "Estación",
+  "lat": 6.275357,
+  "lon": -75.614017,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "La Aurora",
+  "linea": "Línea J",
+  "tipo_est": "Estación",
+  "lat": 6.281093,
+  "lon": -75.614203,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Universidad de Medellín",
+  "linea": "Línea 1",
+  "tipo_est": "Estación",
+  "lat": 6.230799,
+  "lon": -75.609308,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Los Alpes",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.231055,
+  "lon": -75.605167,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "La Palma",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.231145,
+  "lon": -75.601026,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Parque Belén",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.231363,
+  "lon": -75.596749,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Rosales",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.231564,
+  "lon": -75.590969,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Fátima",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.231681,
+  "lon": -75.586563,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Nutibara",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.231804,
+  "lon": -75.582056,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Industriales",
+  "linea": "Línea 1",
+  "tipo_est": "Estación",
+  "lat": 6.230488,
+  "lon": -75.57663,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Plaza Mayor",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.24366,
+  "lon": -75.575345,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Cisneros-Moda",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.250855,
+  "lon": -75.575077,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Minorista",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.256125,
+  "lon": -75.57318,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Chagualo",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.260725,
+  "lon": -75.56917,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "RutaN-UdeA",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.263939,
+  "lon": -75.567621,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "San Pedro",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.263442,
+  "lon": -75.560178,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Palos Verdes",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.262094,
+  "lon": -75.555874,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Gardel",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.267665,
+  "lon": -75.555011,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Manrique",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.273253,
+  "lon": -75.554053,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Las Esmeraldas",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.27839,
+  "lon": -75.553144,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Berlín",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.28293,
+  "lon": -75.552908,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Parque Aranjuez",
+  "linea": "Línea 1",
+  "tipo_est": "Parada",
+  "lat": 6.285199,
+  "lon": -75.556611,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Sabaneta",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.157725,
+  "lon": -75.616197,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "La Estrella",
+  "linea": "Línea A",
+  "tipo_est": "Estación",
+  "lat": 6.152747,
+  "lon": -75.626353,
+  "sistema": "Metro"
+ },
+ {
+  "nombre": "Alejandro Echavarría",
+  "linea": "Línea T-A",
+  "tipo_est": "Estación",
+  "lat": 6.235502,
+  "lon": -75.541733,
+  "sistema": "Tranvía"
+ },
+ {
+  "nombre": "13 de Noviembre",
+  "linea": "Línea M",
+  "tipo_est": "Estación",
+  "lat": 6.247615,
+  "lon": -75.541395,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Bicentenario",
+  "linea": "Línea T-A",
+  "tipo_est": "Estación",
+  "lat": 6.243959,
+  "lon": -75.558779,
+  "sistema": "Tranvía"
+ },
+ {
+  "nombre": "Loyola",
+  "linea": "Línea T-A",
+  "tipo_est": "Estación",
+  "lat": 6.239066,
+  "lon": -75.545176,
+  "sistema": "Tranvía"
+ },
+ {
+  "nombre": "Oriente",
+  "linea": "Línea T-A",
+  "tipo_est": "Estación",
+  "lat": 6.23315,
+  "lon": -75.54014,
+  "sistema": "Tranvía"
+ },
+ {
+  "nombre": "Pabellón del Agua EPM",
+  "linea": "Línea T-A",
+  "tipo_est": "Estación",
+  "lat": 6.245589,
+  "lon": -75.561993,
+  "sistema": "Tranvía"
+ },
+ {
+  "nombre": "Villa Sierra",
+  "linea": "Línea H",
+  "tipo_est": "Estación",
+  "lat": 6.234875,
+  "lon": -75.528679,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "San José",
+  "linea": "Línea T-A",
+  "tipo_est": "Estación",
+  "lat": 6.247329,
+  "lon": -75.565386,
+  "sistema": "Tranvía"
+ },
+ {
+  "nombre": "Las Torres",
+  "linea": "Línea H",
+  "tipo_est": "Estación",
+  "lat": 6.236645,
+  "lon": -75.536372,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Buenos Aires",
+  "linea": "Línea T-A",
+  "tipo_est": "Estación",
+  "lat": 6.241403,
+  "lon": -75.553907,
+  "sistema": "Tranvía"
+ },
+ {
+  "nombre": "Miraflores",
+  "linea": "Línea T-A",
+  "tipo_est": "Estación",
+  "lat": 6.24138,
+  "lon": -75.548991,
+  "sistema": "Tranvía"
+ },
+ {
+  "nombre": "Barrio Colombia",
+  "linea": "Línea 2",
+  "tipo_est": "Paradero",
+  "lat": 6.228575,
+  "lon": -75.571028,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Barrio Colombia B",
+  "linea": "Línea 2",
+  "tipo_est": "Paradero",
+  "lat": 6.228962,
+  "lon": -75.569861,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "San Diego",
+  "linea": "Línea 2",
+  "tipo_est": "Paradero",
+  "lat": 6.233649,
+  "lon": -75.570072,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Colón",
+  "linea": "Línea 2",
+  "tipo_est": "Paradero",
+  "lat": 6.240485,
+  "lon": -75.569887,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "San José",
+  "linea": "Línea 2",
+  "tipo_est": "Paradero",
+  "lat": 6.246409,
+  "lon": -75.566676,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "La Playa",
+  "linea": "Línea 2",
+  "tipo_est": "Paradero",
+  "lat": 6.249603,
+  "lon": -75.564469,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Catedral Metropolitana",
+  "linea": "Línea 2",
+  "tipo_est": "Paradero",
+  "lat": 6.253022,
+  "lon": -75.562521,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Prado A",
+  "linea": "Línea 2",
+  "tipo_est": "Paradero",
+  "lat": 6.258797,
+  "lon": -75.559588,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Prado B",
+  "linea": "Línea 2",
+  "tipo_est": "Paradero",
+  "lat": 6.25897,
+  "lon": -75.560373,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Palos Verdes B",
+  "linea": "Línea 2",
+  "tipo_est": "Paradero",
+  "lat": 6.263256,
+  "lon": -75.556403,
+  "sistema": "Metroplús"
+ },
+ {
+  "nombre": "Santo Domingo Savio",
+  "linea": "Línea L",
+  "tipo_est": "Estación",
+  "lat": 6.292761,
+  "lon": -75.541947,
+  "sistema": "Metrocable"
+ },
+ {
+  "nombre": "Acevedo",
+  "linea": "Línea P",
+  "tipo_est": "Estación",
+  "lat": 6.299549,
+  "lon": -75.558808,
+  "sistema": "Metrocable"
+ }
+]

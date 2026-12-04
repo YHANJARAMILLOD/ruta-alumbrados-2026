@@ -1,0 +1,1 @@
+{"fuente":"respaldo","nota":"Respaldo estático usado si Open-Meteo no responde; no representa el clima actual.","zonas":{"centro":{"lat":6.25,"lon":-75.57,"prob_lluvia_3h":null,"mm_3h":null},"oriente":{"lat":6.21,"lon":-75.5,"prob_lluvia_3h":null,"mm_3h":null}},"sugerencia":"despejado"}
