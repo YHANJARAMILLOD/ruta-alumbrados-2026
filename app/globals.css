@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
+/* Noche paisa: ciruela, oro de bombillo, turquesa de mirador, rosa de antojo. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg: #1b0f26;
+  --bg2: #241434;
+  --card: #2c1a3f;
+  --line: #4b3461;
+  --ink: #f8eefc;
+  --mute: #cfbadf;
+  --gold: #ffc94d;
+  --teal: #3fd9cf;
+  --rose: #ff6b9a;
+  --pend: #a88a4a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-gold: var(--gold);
+  --color-teal: var(--teal);
+  --color-rose: var(--rose);
+  --color-pend: var(--pend);
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-baloo), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-baloo), system-ui, sans-serif;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Botón base (≥ 44 px de alto). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-pri {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #2a1500;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Chips de opción (radio). */
+.chip {
+  position: relative;
+}
+.chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+}
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  color: var(--mute);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip input:checked + span {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #2a1500;
+  font-weight: 700;
+}
+.chip input:focus-visible + span {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.campo {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+/* MapLibre en tema noche. */
+.maplibregl-ctrl-group {
+  background: rgba(27, 15, 38, 0.88) !important;
+  border: 1px solid var(--line);
+}
+.maplibregl-ctrl-group button {
+  width: 40px !important;
+  height: 40px !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top-color: var(--line) !important;
+}
+.maplibregl-ctrl-icon {
+  filter: invert(1) hue-rotate(180deg);
+}
+.maplibregl-ctrl-attrib {
+  background: rgba(18, 10, 28, 0.75) !important;
+  color: var(--mute);
+  font-size: 11px;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--mute);
+}
+.maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+
+.marca-parada {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #1b0f26;
+  border: 2px solid #1b0f26;
+  box-shadow: 0 0 14px currentColor;
+}
+.marca-origen {
+  padding: 3px 10px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #1b0f26;
+  font-weight: 800;
+  font-size: 13px;
+  border: 2px solid #1b0f26;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

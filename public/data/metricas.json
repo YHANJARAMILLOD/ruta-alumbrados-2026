@@ -1,6 +1,9 @@
 {
- "generado": "2026-12-04T17:46:34",
+ "generado": "2026-12-04T17:48:58",
  "umbral_m": 800,
+ "umbral_caminata_min": 13,
+ "desvio": 1.3,
+ "caminata_m_min": 80,
  "supuestos": "Distancia en línea recta a la estación SITVA más cercana; caminata = distancia × 1.3 / 80 m/min.",
  "fuente_estaciones": "geojson descargado de GeoMedellín",
  "estaciones": 81,

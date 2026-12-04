@@ -50,6 +50,9 @@ export interface ResumenHallazgo {
 export interface Metricas {
   generado: string;
   umbral_m: number;
+  umbral_caminata_min: number;
+  desvio: number;
+  caminata_m_min: number;
   supuestos: string;
   fuente_estaciones: string;
   estaciones: number;

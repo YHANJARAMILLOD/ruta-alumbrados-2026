@@ -128,6 +128,7 @@ def resumen(rows):
             "mediana_m": round(statistics.median(r["dist_estacion_m"] for r in rows)) if n else None,
             "mas_lejanos": [{"id": r["id"], "nombre": r["nombre"], "dist_m": r["dist_estacion_m"]} for r in sorted(rows, key=lambda r: -r["dist_estacion_m"])[:5]]}
 met = {"generado": datetime.datetime.now().isoformat(timespec="seconds"), "umbral_m": UMBRAL_M,
+       "umbral_caminata_min": round(UMBRAL_M * DETOUR / WALK_M_PER_MIN), "desvio": DETOUR, "caminata_m_min": WALK_M_PER_MIN,
        "supuestos": f"Distancia en línea recta a la estación SITVA más cercana; caminata = distancia × {DETOUR} / {WALK_M_PER_MIN} m/min.",
        "fuente_estaciones": fuente_est, "estaciones": len(est),
        "coordenadas_oficiales": sum(1 for L in lugares if L["coord_fuente"] == "geomedellin_parque"),
