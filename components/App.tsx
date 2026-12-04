@@ -7,7 +7,8 @@ import FormRuta, { type OpcionesForm } from "./FormRuta";
 import ResultadoRuta from "./ResultadoRuta";
 import TablaLugares from "./TablaLugares";
 import { Hallazgo, HallazgoCorto } from "./Hallazgo";
-import LetraPequena from "./LetraPequena";
+import NotaDatos from "./NotaDatos";
+import Autor from "./Autor";
 import { armarRuta, type ClimaChip, type Origen, type Ruta } from "@/lib/ruta";
 import type { Clima, Estacion, Lugar, Metricas, Temporada } from "@/lib/tipos";
 import { claveEstacion } from "@/lib/formato";
@@ -197,7 +198,8 @@ export default function App({ lugares, estaciones, metricas, temporada }: Props)
         </div>
       </section>
 
-      <LetraPequena fechaCorte={temporada.fecha_corte} m={metricas} />
+      <Autor />
+      <NotaDatos fechaCorte={temporada.fecha_corte} m={metricas} />
     </>
   );
 }

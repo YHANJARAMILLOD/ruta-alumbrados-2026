@@ -169,6 +169,56 @@ h3 {
   border: 2px solid #1b0f26;
 }
 
+/* Efectos ligados al scroll, con medida: aparecer (hallazgo, paradas, autor), guirnalda que se enciende y
+   un parallax suave. Solo donde el navegador los soporta y sin "reducir movimiento": si no, todo se ve quieto. */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(36px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes parallax-lento {
+  from {
+    transform: translateY(-28px);
+  }
+  to {
+    transform: translateY(28px);
+  }
+}
+@keyframes encender {
+  from {
+    opacity: 0.18;
+    filter: none;
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px currentColor) drop-shadow(0 0 3px #fff3c4);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .aparecer {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .parallax-lento {
+      animation: parallax-lento linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .bombillo {
+      animation: encender linear both;
+      animation-timeline: view();
+      animation-range: cover calc(8% + var(--i) * 3%) cover calc(14% + var(--i) * 3%);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;

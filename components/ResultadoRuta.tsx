@@ -48,7 +48,7 @@ export default function ResultadoRuta({ ruta, onVerLugar }: Props) {
           const l = p.lugar;
           const estado = estadoTexto(l);
           return (
-            <li key={l.id} className="grid gap-1 border-t border-dashed border-line py-4 sm:grid-cols-[124px_minmax(0,1fr)] sm:gap-4">
+            <li key={l.id} className="aparecer grid gap-1 border-t border-dashed border-line py-4 sm:grid-cols-[124px_minmax(0,1fr)] sm:gap-4">
               <div className="font-display text-2xl font-extrabold leading-tight whitespace-nowrap text-gold sm:text-[28px]">
                 {h12(p.hora)}
               </div>

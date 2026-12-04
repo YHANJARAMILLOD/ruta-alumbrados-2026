@@ -26,7 +26,7 @@ export function Hallazgo({ m, lugares }: { m: Metricas; lugares: Lugar[] }) {
   const corrMax = corr.length ? Math.max(...corr.map((l) => l.distEstacionM)) : null;
 
   return (
-    <div className="grid gap-4">
+    <div className="aparecer grid gap-4">
       <h2 className="text-3xl font-extrabold">¿Se llega en Metro a los alumbrados?</h2>
       <p className="max-w-[70ch] text-lg">
         <b className="text-gold">

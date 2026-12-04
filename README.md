@@ -3,7 +3,7 @@
 MVP web que muestra en un mapa 3D los alumbrados navideños 2026 de Medellín y el valle, qué tan cerca quedan del
 transporte público masivo y arma una ruta de la noche que termina en un mirador. **Sin IA en el producto.**
 
-**URL:** https://ruta-alumbrados-2026.vercel.app · **Video:** _(pendiente)_ · **Autor:** _(nombre)_ · Cátedra Industria TI · Reto «De los datos abiertos al MVP con IA»  
+**URL:** https://ruta-alumbrados-2026.vercel.app · **Video:** _(pendiente)_ · **Autor:** Yhan Carlos Jaramillo Diaz · Cátedra Industria TI · Reto «De los datos abiertos al MVP con IA»  
 **Repositorio:** https://github.com/YHANJARAMILLOD/ruta-alumbrados-2026
 
 ## Problema y pregunta
@@ -43,7 +43,7 @@ Honestidad sobre la cifra: dos alumbrados están en el borde del umbral (Parque 
 | Mapa base | OpenFreeMap · © colaboradores de OpenStreetMap | ODbL |
 | Relieve | AWS Terrain Tiles (Mapzen/Tilezen) | ver términos de la fuente |
 
-> **Letra pequeña:** los datos son reales aunque no exista un gran dataset abierto y documentado: los puntos de
+> **Sobre los datos:** los datos son reales aunque no exista un gran dataset abierto y documentado: los puntos de
 > alumbrados 2026 se recopilaron de comunicados oficiales y prensa (fuente por punto); estaciones, comunas y parques
 > provienen de GeoMedellín (CC BY-SA 4.0). Fecha de corte: 4 de diciembre de 2026.
 > MEData no tiene un conjunto de alumbrados (búsquedas «alumbrado» y «navidad»: 0 resultados, 4 dic 2026). Los lugares
