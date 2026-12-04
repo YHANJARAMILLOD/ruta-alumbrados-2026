@@ -8,14 +8,14 @@
 - [x] Generar `public/data/comunas.geojson` simplificado (< 1 MB) a partir de data/raw para la capa del mapa
 
 ## B. App (≈3 h)
-- [ ] `npx create-next-app@latest` (TS, Tailwind, App Router) en la raíz del repo; mover datos a `public/data`
-- [ ] `lib/ruta.ts`: portar fallback() del prototipo (tipos, ok(), timeFill(), plan B) + tests mínimos con 2 casos
-- [ ] `app/api/lugares/route.ts` y `app/api/clima/route.ts` (caché + respaldo)
-- [ ] `components/Mapa3D.tsx`: MapLibre, OpenFreeMap, edificios 3D, relieve, capas, glow de alumbrados, estaciones, comunas
-- [ ] Ficha de lugar (panel/bottom sheet en móvil) con estación más cercana y "Incluir en mi ruta"
-- [ ] Formulario + resultado de ruta (horario, plan B, Google Maps, copiar)
-- [ ] Bloque del hallazgo + letra pequeña + tabla de lugares y fuentes
-- [ ] Probar: móvil, `/api/clima` caído, `npm run build`
+- [x] `npx create-next-app@latest` (TS, Tailwind, App Router) en la raíz del repo; mover datos a `public/data`
+- [x] `lib/ruta.ts`: portar fallback() del prototipo (tipos, ok(), timeFill(), plan B) + tests mínimos con 2 casos
+- [x] `app/api/lugares/route.ts` y `app/api/clima/route.ts` (caché + respaldo)
+- [x] `components/Mapa3D.tsx`: MapLibre, OpenFreeMap, edificios 3D, relieve, capas, glow de alumbrados, estaciones, comunas
+- [x] Ficha de lugar (panel/bottom sheet en móvil) con estación más cercana y "Incluir en mi ruta"
+- [x] Formulario + resultado de ruta (horario, plan B, Google Maps, copiar)
+- [x] Bloque del hallazgo + letra pequeña + tabla de lugares y fuentes
+- [x] Probar: móvil, `/api/clima` caído, `npm run build`
 
 ## C. Publicar (≈1 h)
 - [ ] GitHub público (sin .env) · importar en Vercel · probar URL en celular

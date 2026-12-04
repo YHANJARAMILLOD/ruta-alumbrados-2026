@@ -1,6 +1,23 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "alumbrados-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+    {
+      "name": "alumbrados-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "alumbrados-sin-clima",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "OPEN_METEO_URL=http://127.0.0.1:9 npx next start -p 3100"
+      ],
+      "port": 3100
+    }
   ]
 }

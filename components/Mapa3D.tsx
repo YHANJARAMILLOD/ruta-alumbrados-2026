@@ -306,16 +306,31 @@ export default function Mapa3D(props: Props) {
           console.warn("Ajustes del mapa base incompletos:", e);
         }
         agregarCapasDatos(map, propsRef.current);
-        const tocar = (e: { features?: { properties: { id?: string } }[] }) => {
-          const id = e.features?.[0]?.properties?.id;
-          if (id) propsRef.current.onSeleccionar(id);
-        };
-        map.on("click", "lugares-punto", tocar);
-        map.on("click", "lugares-halo", tocar);
+        // Toque con tolerancia de 16 px: en el celular los puntos son pequeños para el dedo.
+        map.on("click", (e) => {
+          const { x, y } = e.point;
+          const f = map!.queryRenderedFeatures(
+            [
+              [x - 16, y - 16],
+              [x + 16, y + 16],
+            ],
+            { layers: ["lugares-punto"] },
+          );
+          if (!f.length) return;
+          f.sort((a, b) => {
+            const pa = map!.project((a.geometry as GeoJSON.Point).coordinates as [number, number]);
+            const pb = map!.project((b.geometry as GeoJSON.Point).coordinates as [number, number]);
+            return Math.hypot(pa.x - x, pa.y - y) - Math.hypot(pb.x - x, pb.y - y);
+          });
+          const id = f[0].properties?.id;
+          if (id) propsRef.current.onSeleccionar(String(id));
+        });
         for (const capa of ["lugares-punto", "lugares-halo"]) {
           map.on("mouseenter", capa, () => (map!.getCanvas().style.cursor = "pointer"));
           map.on("mouseleave", capa, () => (map!.getCanvas().style.cursor = ""));
         }
+        // Créditos plegados al inicio (siguen en el botón ⓘ y en la letra pequeña).
+        map.getContainer().querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
         setListo(true);
       });
     })();
