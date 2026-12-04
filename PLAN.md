@@ -18,6 +18,6 @@
 - [x] Probar: móvil, `/api/clima` caído, `npm run build`
 
 ## C. Publicar (≈1 h)
-- [ ] GitHub público (sin .env) · importar en Vercel · probar URL en celular
-- [ ] README completo (plantilla en README.md)
+- [x] GitHub público (sin .env) · importar en Vercel · probar URL en celular
+- [x] README completo (plantilla en README.md)
 - [ ] Video 2 min: problema (15 s) → dato y su límite honesto (25 s) → demo (60 s) → hallazgo (20 s)
