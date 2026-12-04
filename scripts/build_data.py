@@ -139,3 +139,8 @@ with open(PROC / "lugares_enriquecidos.csv", "w", newline="", encoding="utf-8") 
     w = csv.DictWriter(fh, fieldnames=list(lugares[0].keys())); w.writeheader(); w.writerows(lugares)
 (PROC / "geocodificacion_log.txt").write_text("\n".join(log) or "Sin capa de parques: todas las coordenadas siguen aproximadas.", encoding="utf-8")
 print(json.dumps(met, ensure_ascii=False, indent=1))
+
+# --- datos de la temporada (prensa, curados a mano) → web ---
+tj = CUR / "temporada.json"
+if tj.exists():
+    (PUB / "temporada.json").write_text(tj.read_text(encoding="utf-8"), encoding="utf-8")

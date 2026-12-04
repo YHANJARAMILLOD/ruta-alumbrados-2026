@@ -1,0 +1,34 @@
+{
+  "fecha_corte": "2026-12-04",
+  "nota": "Datos de la temporada 2026 tomados de prensa (ver FASE0.md). Se copian tal cual a public/data/temporada.json.",
+  "datos": [
+    {
+      "clave": "medellin",
+      "titulo": "Medellín",
+      "texto": "27 nov. 2026 – 11 ene. 2027, de 6 p. m. a 12 a. m. (edición 59, «Un mundo de experiencias en Navidad»)",
+      "fuente": "El Tiempo y El Espectador, nov. 2026",
+      "fuente_url": "https://www.eltiempo.com/amp/colombia/medellin/la-vuelta-al-mundo-en-1-5-kilometros-asi-sera-el-viaje-luminoso-que-medellin-tiene-preparado-con-sus-alumbrados-navidenos-3602746"
+    },
+    {
+      "clave": "rio",
+      "titulo": "Río",
+      "texto": "1,5 km entre el puente de Guayaquil y el Edificio EPM: 14 carrozas y 9 pabellones",
+      "fuente": "El Tiempo y El Espectador, nov. 2026",
+      "fuente_url": "https://www.eltiempo.com/amp/colombia/medellin/la-vuelta-al-mundo-en-1-5-kilometros-asi-sera-el-viaje-luminoso-que-medellin-tiene-preparado-con-sus-alumbrados-navidenos-3602746"
+    },
+    {
+      "clave": "envigado",
+      "titulo": "Envigado",
+      "texto": "«Donde nace la Navidad», hasta el 17 ene. 2027",
+      "fuente": "El Espectador, nov. 2026",
+      "fuente_url": "https://www.elespectador.com/turismo/alumbrados-en-medellin-envigado-y-sabaneta-2026-horarios-donde-estan-y-ruta/"
+    },
+    {
+      "clave": "sabaneta",
+      "titulo": "Sabaneta",
+      "texto": "Cierres viales por alumbrados hasta el 15 ene. 2027",
+      "fuente": "El Espectador, nov. 2026",
+      "fuente_url": "https://www.elespectador.com/turismo/alumbrados-en-medellin-envigado-y-sabaneta-2026-horarios-donde-estan-y-ruta/"
+    }
+  ]
+}
