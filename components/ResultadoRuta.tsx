@@ -4,7 +4,7 @@ import { useState } from "react";
 import { h12, type Ruta } from "@/lib/ruta";
 import { TIPO, estadoTexto, fmtDist } from "@/lib/formato";
 
-const PUNTO: Record<string, string> = { alumbrado: "bg-gold", mirador: "bg-teal", comida: "bg-rose" };
+const PUNTO: Record<string, string> = { alumbrado: "bg-gold", centro_comercial: "bg-[#c9a2ff]", mirador: "bg-teal", comida: "bg-rose" };
 
 interface Props {
   ruta: Ruta;

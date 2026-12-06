@@ -23,6 +23,7 @@ interface Props {
 const LEYENDA: { capa: Capa; texto: string }[] = [
   { capa: "confirmado", texto: "Alumbrados 2026" },
   { capa: "por_confirmar", texto: "Por confirmar 2026" },
+  { capa: "centro_comercial", texto: "En centros comerciales" },
   { capa: "mirador", texto: "Miradores" },
   { capa: "comida", texto: "Antojos" },
   { capa: "estaciones", texto: "Estaciones" },
@@ -33,6 +34,7 @@ export default function App({ lugares, estaciones, metricas, temporada }: Props)
   const [capas, setCapas] = useState<Record<Capa, boolean>>({
     confirmado: true,
     por_confirmar: true,
+    centro_comercial: true,
     mirador: true,
     comida: true,
     estaciones: true,
@@ -72,7 +74,7 @@ export default function App({ lugares, estaciones, metricas, temporada }: Props)
   }, [resultado]);
 
   const conteo = useMemo(() => {
-    const c: Record<Capa, number> = { confirmado: 0, por_confirmar: 0, mirador: 0, comida: 0, estaciones: estaciones.length };
+    const c: Record<Capa, number> = { confirmado: 0, por_confirmar: 0, centro_comercial: 0, mirador: 0, comida: 0, estaciones: estaciones.length };
     for (const l of lugares) c[capaDe(l)]++;
     return c;
   }, [lugares, estaciones]);

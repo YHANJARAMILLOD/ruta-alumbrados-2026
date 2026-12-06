@@ -58,3 +58,12 @@ test("en carro con cielo despejado respeta lo marcado y cierra en el mirador mar
   assert.equal(new Set(ids).size, ids.length, "sin paradas repetidas");
   assert.match(r.mapsUrl, /travelmode=driving/);
 });
+
+test("los centros comerciales solo entran a la ruta si el usuario los incluye", () => {
+  const base = { origen: est("Poblado"), hora: "19:00", quien: "ninos", trans: "metro", clima: "despejado", horas: 3 } as const;
+  const sin = armarRuta(lugares, { ...base, incluir: [] });
+  assert.ok(!sin.paradas.some((p) => p.lugar.tipo === "centro_comercial"));
+  const con = armarRuta(lugares, { ...base, incluir: ["cc2"] });
+  assert.ok(con.paradas.some((p) => p.lugar.id === "cc2"), "incluye Santafé");
+  assert.equal(con.paradas.at(-1)!.lugar.tipo, "mirador");
+});

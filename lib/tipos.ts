@@ -1,6 +1,6 @@
 // Tipos de los datos que generan scripts/build_data.py (public/data/*.json).
 
-export type TipoLugar = "alumbrado" | "mirador" | "comida";
+export type TipoLugar = "alumbrado" | "centro_comercial" | "mirador" | "comida";
 export type Estado2026 = "confirmado" | "por_confirmar" | "no_aplica";
 export type Accesible = "si" | "parcial" | "no";
 

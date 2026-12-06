@@ -13,7 +13,7 @@ export function fmtFecha(iso: string) {
   );
 }
 
-export const TIPO: Record<TipoLugar, string> = { alumbrado: "Alumbrado", mirador: "Mirador", comida: "Antojo" };
+export const TIPO: Record<TipoLugar, string> = { alumbrado: "Alumbrado", centro_comercial: "Alumbrado en centro comercial", mirador: "Mirador", comida: "Antojo" };
 
 export function estadoTexto(l: Lugar) {
   if (l.estado2026 === "confirmado") return "Confirmado 2026";

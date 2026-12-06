@@ -8,11 +8,12 @@ import type { Origen, Ruta } from "@/lib/ruta";
 
 type Filtro = Parameters<MLMap["setFilter"]>[1];
 
-export type Capa = "confirmado" | "por_confirmar" | "mirador" | "comida" | "estaciones";
+export type Capa = "confirmado" | "por_confirmar" | "centro_comercial" | "mirador" | "comida" | "estaciones";
 
 export const COLOR: Record<Exclude<Capa, "estaciones">, string> = {
   confirmado: "#ffc94d",
   por_confirmar: "#a88a4a",
+  centro_comercial: "#c9a2ff",
   mirador: "#3fd9cf",
   comida: "#ff6b9a",
 };

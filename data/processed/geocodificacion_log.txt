@@ -48,3 +48,8 @@ f2: Calle de la Buena Mesa: sin parque oficial que corresponda; coordenada aprox
 f3: Fondas del Pueblito Paisa: sin parque oficial que corresponda; coordenada aproximada
 f4: Alrededores del parque de Sabaneta: sin parque oficial que corresponda; coordenada aproximada
 f5: Restaurantes de la vía a Santa Elena: sin parque oficial que corresponda; coordenada aproximada
+cc1: Centro Comercial El Tesoro: sin parque oficial que corresponda; coordenada aproximada
+cc2: Centro Comercial Santafé Medellín: sin parque oficial que corresponda; coordenada aproximada
+cc3: Centro Comercial Unicentro: sin parque oficial que corresponda; coordenada aproximada
+cc4: Centro Comercial Los Molinos: sin parque oficial que corresponda; coordenada aproximada
+cc5: Centro Comercial Viva Envigado: sin parque oficial que corresponda; coordenada aproximada

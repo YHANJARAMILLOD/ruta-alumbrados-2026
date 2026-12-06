@@ -25,7 +25,7 @@ export const SUPUESTOS = {
   velocidadKmH: { metro: 18, carro: 15, taxi: 15 } as Record<Trans, number>,
   minutosFijosPorTramo: 8, // esperar, subir, bajar, parquear
   tramoMinimoMin: 10,
-  estanciaMin: { alumbrado: 35, comida: 30, mirador: 40 } as Record<TipoLugar, number>,
+  estanciaMin: { alumbrado: 35, centro_comercial: 40, comida: 30, mirador: 40 } as Record<TipoLugar, number>,
   penalizacionPorConfirmar: 1.6, // un "por confirmar" cuenta como si estuviera 1,6 veces más lejos
 };
 
@@ -104,6 +104,8 @@ export function consejo(p: Lugar, f: Pick<Opciones, "quien">): string {
           ? "Antes de las 8 p. m. hay menos gente para coches y niños."
           : "Entre semana y temprano suele haber menos gente.")
     );
+  if (p.tipo === "centro_comercial")
+    return "Es bajo techo: buen refugio si llueve. Revisa el horario de cierre del centro comercial.";
   if (p.tipo === "comida") return "Pide para compartir y sigue: el mirador es la última parada.";
   return p.bajoTecho ? "Súbete del lado del valle para la mejor vista." : "Lleva chaqueta: arriba hace más frío.";
 }
@@ -152,8 +154,9 @@ export function armarRuta(lugares: Lugar[], f: Opciones): Ruta {
   const necesito = f.horas <= 2 ? 1 : f.horas >= 4 ? 3 : 2;
   const marcados = f.incluir.map((id) => porId.get(id)).filter((p): p is Lugar => !!p);
 
-  // 1. Alumbrados: los marcados, el imperdible más cercano (si hay 3 h o más) y los más cercanos que falten.
-  const sel = marcados.filter((p) => p.tipo === "alumbrado");
+  // 1. Alumbrados: los marcados (también los de centros comerciales, que solo entran si el usuario los incluye),
+  //    el imperdible más cercano (si hay 3 h o más) y los alumbrados públicos más cercanos que falten.
+  const sel = marcados.filter((p) => p.tipo === "alumbrado" || p.tipo === "centro_comercial");
   const tiene = (id: string) => sel.some((p) => p.id === id);
   if (f.horas >= 3 && !sel.some((p) => p.imperdible)) {
     const s = cercano(lugares.filter((p) => p.imperdible && p.tipo === "alumbrado" && ok(p, f)), sel.at(-1) ?? f.origen);

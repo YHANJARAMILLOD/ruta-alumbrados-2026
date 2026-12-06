@@ -27,7 +27,10 @@ Honestidad sobre la cifra: dos alumbrados están en el borde del umbral (Parque 
 
 ## Qué hace la app
 1. **Mapa 3D** del valle (MapLibre + OpenFreeMap, edificios 3D y relieve): alumbrados confirmados, por confirmar
-   (atenuados), miradores, antojos, 81 estaciones y límites de comunas. Capas que se prenden y apagan.
+   (atenuados), alumbrados en 5 centros comerciales (El Tesoro, Santafé, Unicentro, Los Molinos y Viva Envigado,
+   según El Colombiano, 19 nov 2026), miradores, antojos, 81 estaciones y límites de comunas. Capas que se prenden y
+   apagan. Los centros comerciales no cuentan en el hallazgo (que mide el alumbrado público) y solo entran a la ruta
+   si los incluyes.
 2. **Ficha de lugar:** estado 2026, fuente con enlace, estación más cercana, distancia y minutos caminando, nota de
    «ubicación aproximada» cuando aplica, y botón «Incluir en mi ruta».
 3. **Armar mi ruta (sin IA):** estación de salida, hora, con quién, transporte, horas disponibles y clima → paradas

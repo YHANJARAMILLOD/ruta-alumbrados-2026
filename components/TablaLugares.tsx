@@ -4,7 +4,7 @@ import type { Lugar } from "@/lib/tipos";
 import { TIPO, fmtDist } from "@/lib/formato";
 
 const ORDEN_MUNI = ["Medellín", "Medellín (corregimiento)", "Envigado", "Sabaneta", "Itagüí", "La Estrella", "Caldas", "Bello", "Copacabana", "Girardota", "Barbosa"];
-const ORDEN_TIPO = ["alumbrado", "mirador", "comida"];
+const ORDEN_TIPO = ["alumbrado", "centro_comercial", "mirador", "comida"];
 
 export default function TablaLugares({ lugares, onVerLugar }: { lugares: Lugar[]; onVerLugar: (id: string) => void }) {
   const filas = [...lugares].sort(
